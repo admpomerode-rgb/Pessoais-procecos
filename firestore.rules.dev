@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// ATENÇÃO: estas regras são só pro EMULADOR LOCAL, pra testar a Fase 1
+// (conversão dos dados) antes de existir login de verdade (Fase 2).
+// Elas liberam tudo, sem exigir autenticação — nunca use isso em produção.
+// O arquivo de regras de verdade, restrito, está em firestore.rules
+// (o mesmo que já veio pronto no pacote de segurança).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

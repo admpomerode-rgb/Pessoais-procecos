@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0B0D14" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Processos Pessoais</title>
+    <style>
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #F6F7FA;
+        z-index: 9999;
+        font-family: -apple-system, "Inter", sans-serif;
+      }
+      #boot-splash .mark {
+        width: 72px;
+        height: 72px;
+        background: url(/icons/logo-128.png) center / contain no-repeat;
+        font-size: 0;
+        color: transparent;
+      }
+      #boot-splash .spin {
+        width: 22px;
+        height: 22px;
+        border: 3px solid #E1E4EB;
+        border-top-color: #0B0D14;
+        border-radius: 50%;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to { transform: rotate(360deg); }
+      }
+      #boot-splash .label {
+        font-size: 13px;
+        color: #5B6472;
+      }
+
+      /* Capa do processo: botões compactos e translúcidos; no celular descem para baixo do número */
+      input, select, textarea { max-width: 100%; box-sizing: border-box; }
+    .capa-acoes button, .capa-acoes a {
+        font-size: 12.5px !important;
+        padding: 6px 11px !important;
+        background: rgba(255,255,255,0.14) !important;
+        color: #fff !important;
+        border: 1px solid rgba(255,255,255,0.35) !important;
+        border-radius: 20px !important;
+        gap: 5px !important;
+      }
+      .capa-acoes button svg, .capa-acoes a svg { width: 13px; height: 13px; }
+      .capa-acoes button[title^="Excluir"] { color: #FCA5A5 !important; border-color: rgba(252,165,165,0.6) !important; }
+      .capa-acoes span > button:first-child { background: #B3261E !important; border-color: #B3261E !important; }
+      @media (max-width: 700px) {
+        .capa-topo { flex-direction: column !important; align-items: flex-start !important; }
+        .capa-acoes { width: 100%; }
+      }
+    
+    /* Menu lateral: destaque ao passar o mouse (fundo claro + traço que abre embaixo, na cor de cada item) */
+    .sb-item{--sb-cor:#1E49E2;position:relative;transition:background .15s,transform .15s;}
+    .sb-item[data-sb="painel"]{--sb-cor:#1E49E2}.sb-item[data-sb="dependencias"]{--sb-cor:#8E24AA}
+    .sb-item[data-sb="agenda"]{--sb-cor:#E53935}.sb-item[data-sb="atividade"]{--sb-cor:#F57C00}
+    .sb-item[data-sb="aguardando"]{--sb-cor:#FBC02D}.sb-item[data-sb="pessoais"]{--sb-cor:#D81B60}
+    .sb-item[data-sb="acessos"]{--sb-cor:#00897B}.sb-item[data-sb="documentos"]{--sb-cor:#3949AB}
+    .sb-item[data-sb="admin"]{--sb-cor:#546E7A}.sb-item[data-sb="modelos"]{--sb-cor:#6D4C41}
+    .sb-item[data-sb="concorrentes"]{--sb-cor:#C62828}.sb-item[data-sb="inconsistencias"]{--sb-cor:#EF6C00}
+    .sb-item[data-sb="riscos"]{--sb-cor:#D32F2F}.sb-item[data-sb="regras"]{--sb-cor:#5E35B1}
+    .sb-item[data-sb="distribuicao"]{--sb-cor:#0288D1}.sb-item[data-sb="comparacao"]{--sb-cor:#00ACC1}
+    .sb-item[data-sb="arquivo"]{--sb-cor:#7B5E3B}.sb-item[data-sb="lixeira"]{--sb-cor:#757575}
+    .sb-item[data-sb="manual"]{--sb-cor:#2E7D32}
+    .sb-item::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px;background:var(--sb-cor);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease;pointer-events:none;}
+    .sb-item:hover{background:color-mix(in srgb,var(--sb-cor) 16%,transparent) !important;}
+    .sb-item:hover::after{transform:scaleX(1);}
+    .sb-item:hover > span:first-child{transform:scale(1.15);}
+    .sb-item > span:first-child{transition:transform .18s ease;}
+    @media (prefers-reduced-motion: reduce){.sb-item,.sb-item::after,.sb-item > span:first-child{transition:none;}}
+</style>
+  </head>
+  <body>
+    <div id="boot-splash">
+      <div class="mark">§</div>
+      <div class="spin"></div>
+      <div class="label">Carregando Processos Pessoais…</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/main.jsx"></script>
+    <script>
+      // Remove a tela de carregamento assim que o React montar algo no #root.
+      // Serve só de feedback visual imediato — não muda o tempo real de
+      // carregamento, mas evita a sensação de "tela branca travada".
+      var bootObserver = new MutationObserver(function () {
+        var root = document.getElementById("root");
+        if (root && root.childNodes.length > 0) {
+          var splash = document.getElementById("boot-splash");
+          if (splash) splash.remove();
+          bootObserver.disconnect();
+        }
+      });
+      bootObserver.observe(document.getElementById("root"), { childList: true });
+    </script>
+  </body>
+</html>
