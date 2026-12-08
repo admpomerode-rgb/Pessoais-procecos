@@ -2891,16 +2891,8 @@ export default function WorkflowApp() {
       setBlockedUser(found);
       return;
     }
-    const deviceToken = getDeviceToken();
-    const trustedDevices = found.trustedDevices || [];
-    if (trustedDevices.length > 0 && !trustedDevices.some((d) => d.token === deviceToken)) {
-      setCurrentUserId(null);
-      setUntrustedDeviceUser(found);
-      return;
-    }
-    if (trustedDevices.length === 0) {
-      updateUsuario(found.id, { trustedDevices: [{ token: deviceToken, label: "Primeiro aparelho", addedAt: new Date().toISOString() }] });
-    }
+    // Neste app (Processos Pessoais) não há trava de aparelho: vale só o login.
+    // A trava continua valendo no Livro de Processos.
     setBlockedUser(null);
     setUntrustedDeviceUser(null);
     setCurrentUserId(found.id);
