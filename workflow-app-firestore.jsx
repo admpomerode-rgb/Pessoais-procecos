@@ -6611,7 +6611,7 @@ className="sb-item" data-sb="painel"
           </button>
           <button
 className="sb-item" data-sb="dependencias"
-            style={{ ...(view === "dependencias" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+            style={{ ...(view === "dependencias" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
             onClick={() => {
               setView("dependencias");
               setSelectedId(null);
@@ -6621,7 +6621,7 @@ className="sb-item" data-sb="dependencias"
           </button>
           <button
 className="sb-item" data-sb="agenda"
-            style={{ ...(view === "agenda" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+            style={{ ...(view === "agenda" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
             onClick={() => {
               setView("agenda");
               setSelectedId(null);
@@ -6668,7 +6668,7 @@ className="sb-item" data-sb="aguardando"
           })()}
           <button
 className="sb-item" data-sb="pessoais"
-            style={{ ...(view === "pessoais" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+            style={{ ...(view === "pessoais" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
             onClick={() => {
               setView("pessoais");
               setSelectedId(null);
@@ -6711,7 +6711,7 @@ className="sb-item" data-sb="admin"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="modelos"
-              style={{ ...(view === "modelos" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "modelos" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("modelos");
                 setSelectedId(null);
@@ -6723,7 +6723,7 @@ className="sb-item" data-sb="modelos"
           {currentUser && ciNivelDe(currentUser, ciNormalizar(data.inteligencia)) !== "nenhum" && (
             <button
 className="sb-item" data-sb="concorrentes"
-              style={{ ...(view === "concorrentes" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "concorrentes" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("concorrentes");
                 setSelectedId(null);
@@ -6735,7 +6735,7 @@ className="sb-item" data-sb="concorrentes"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="inconsistencias"
-              style={{ ...(view === "inconsistencias" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "inconsistencias" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("inconsistencias");
                 setSelectedId(null);
@@ -6747,7 +6747,7 @@ className="sb-item" data-sb="inconsistencias"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="riscos"
-              style={{ ...(view === "riscos" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "riscos" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("riscos");
                 setSelectedId(null);
@@ -6759,7 +6759,7 @@ className="sb-item" data-sb="riscos"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="regras"
-              style={{ ...(view === "regras" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "regras" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("regras");
                 setSelectedId(null);
@@ -6771,7 +6771,7 @@ className="sb-item" data-sb="regras"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="distribuicao"
-              style={{ ...(view === "distribuicao" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "distribuicao" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("distribuicao");
                 setSelectedId(null);
@@ -6783,7 +6783,7 @@ className="sb-item" data-sb="distribuicao"
           {currentUser && currentUser.role === "admin" && (
             <button
 className="sb-item" data-sb="comparacao"
-              style={{ ...(view === "comparacao" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15 }}
+              style={{ ...(view === "comparacao" ? styles.sidebarLinkActive : styles.sidebarLink), fontSize: 15, display: "none" }}
               onClick={() => {
                 setView("comparacao");
                 setSelectedId(null);
@@ -6848,7 +6848,7 @@ className="sb-item" data-sb="manual"
           )}
           <div style={styles.viewToggle}>
             <button
-              style={view === "demandas" ? styles.toggleBtnActive : styles.toggleBtn}
+              style={{ ...(view === "demandas" ? styles.toggleBtnActive : styles.toggleBtn), display: "none" }}
               className={eliaAlertaCount > 0 ? "elia-attention" : ""}
               onClick={() => {
                 setView("demandas");
@@ -6858,7 +6858,7 @@ className="sb-item" data-sb="manual"
               <Users size={14} /> Elia Krueger {eliaAlertaCount > 0 ? `(${eliaAlertaCount})` : ""}
             </button>
             <button
-              style={view === "setores" ? styles.toggleBtnActive : styles.toggleBtn}
+              style={{ ...(view === "setores" ? styles.toggleBtnActive : styles.toggleBtn), display: "none" }}
               onClick={() => {
                 setView("setores");
                 setSetorViewId(null);
