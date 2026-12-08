@@ -287,7 +287,7 @@ const COLOR_PRESETS = [
   "#0A6B45",
   "#2F6FED",
   "#04241A",
-  "#5B6472",
+  "#4E6556",
   "#B3261E",
   "#1D7A46",
   "#C2410C",
@@ -742,15 +742,15 @@ function buildProcessoHtml(processo, statuses, setores) {
 <style>
   body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #06281D; max-width: 780px; margin: 0 auto; }
   h1 { font-size: 20px; margin-bottom: 4px; }
-  .meta { color: #5B6472; font-size: 13px; margin-bottom: 20px; }
+  .meta { color: #4E6556; font-size: 13px; margin-bottom: 20px; }
   .desc { border: 1px solid #DEDBCF; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
   h2 { font-size: 15px; border-bottom: 1px solid #DEDBCF; padding-bottom: 6px; margin-top: 28px; }
-  .ev { border-top: 1px solid #E1E4EB; padding: 10px 0; }
-  .ev-meta { font-size: 11.5px; color: #5B6472; margin-bottom: 4px; }
+  .ev { border-top: 1px solid #CFE5D6; padding: 10px 0; }
+  .ev-meta { font-size: 11.5px; color: #4E6556; margin-bottom: 4px; }
   .ev-body { font-size: 13.5px; line-height: 1.5; }
   ul, ol { margin: 4px 0; padding-left: 22px; }
-  blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #5B6472; font-style: italic; }
-  .howto { background: #EEF3FD; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; font-size: 12.5px; color: #333; }
+  blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #4E6556; font-style: italic; }
+  .howto { background: #E6F6EC; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; font-size: 12.5px; color: #333; }
   @media print { .howto { display: none; } body { padding: 0; } }
 </style>
 </head>
@@ -800,17 +800,17 @@ function buildBulkHtml(processos, statuses, setores) {
 <style>
   body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #06281D; max-width: 780px; margin: 0 auto; }
   h1 { font-size: 20px; margin-bottom: 4px; }
-  .meta { color: #5B6472; font-size: 13px; margin-bottom: 20px; }
+  .meta { color: #4E6556; font-size: 13px; margin-bottom: 20px; }
   .desc { border: 1px solid #DEDBCF; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
   h2 { font-size: 15px; border-bottom: 1px solid #DEDBCF; padding-bottom: 6px; margin-top: 28px; }
-  .ev { border-top: 1px solid #E1E4EB; padding: 10px 0; }
-  .ev-meta { font-size: 11.5px; color: #5B6472; margin-bottom: 4px; }
+  .ev { border-top: 1px solid #CFE5D6; padding: 10px 0; }
+  .ev-meta { font-size: 11.5px; color: #4E6556; margin-bottom: 4px; }
   .ev-body { font-size: 13.5px; line-height: 1.5; }
   ul, ol { margin: 4px 0; padding-left: 22px; }
-  blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #5B6472; font-style: italic; }
+  blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #4E6556; font-style: italic; }
   .processo { margin-bottom: 48px; }
   .processo:not(:first-child) { border-top: 3px double #06281D; padding-top: 32px; page-break-before: always; }
-  .howto { background: #EEF3FD; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; font-size: 12.5px; color: #333; }
+  .howto { background: #E6F6EC; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; font-size: 12.5px; color: #333; }
   @media print { .howto { display: none; } body { padding: 0; } }
 </style>
 </head>
@@ -1485,7 +1485,7 @@ function DriveConfigModal({ cfg, onSave, onClose }) {
   return (
     <div style={styles.modalOverlay} onClick={onClose}>
       <div style={{ ...styles.modal, maxWidth: 480, width: "calc(100% - 32px)", borderRadius: 16 }} onClick={(e) => e.stopPropagation()}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 20, marginBottom: 6 }}>📁 Conectar ao Google Drive</div>
+        <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 20, marginBottom: 6 }}>📁 Conectar ao Google Drive</div>
         <div style={{ fontSize: 13.5, color: MUTED, marginBottom: 12 }}>Cole aqui o endereço do programa que você criou no Google e a senha que você escolheu nele.</div>
         <label style={styles.deadlineComposerLabel}>Endereço do programa</label>
         <input style={{ ...styles.input, width: "100%", boxSizing: "border-box", marginBottom: 10 }} placeholder="https://script.google.com/macros/s/..." value={url} onChange={(e) => setUrl(e.target.value)} />
@@ -1521,7 +1521,7 @@ function AtivosVinculadosCapa({ processo, catalogo, onChange, extra = null }) {
   return (
     <div className="no-print" style={{ marginTop: 12 }}>
       <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.75)", marginBottom: 6 }}>
-        📦 Ativos ligados a este processo
+        
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
         {ligados.map((a) => (
@@ -1532,14 +1532,9 @@ function AtivosVinculadosCapa({ processo, catalogo, onChange, extra = null }) {
             )}
           </span>
         ))}
-        {editavel && (
-          <button style={{ background: "rgba(255,255,255,0.18)", color: "#fff", border: "1px dashed rgba(255,255,255,0.5)", borderRadius: 20, padding: "5px 12px", fontSize: 13, cursor: "pointer" }} onClick={() => setAberto((v) => !v)}>
-            + Ligar ativo
-          </button>
-        )}
         {extra}
       </div>
-      {aberto && editavel && (
+      {false && aberto && editavel && (
         <div style={{ marginTop: 8, background: "#fff", borderRadius: 12, padding: 10, maxWidth: 420, color: "#1B2033" }}>
           {catalogo.length === 0 ? (
             <div style={{ fontSize: 13.5 }}>A lista de ativos ainda não chegou. No <b>Livro Caixa</b>, abra a <b>Integração — Livro de Processos</b> e sincronize.</div>
@@ -1890,7 +1885,7 @@ function RestrictedProcessView({ processo, onBack, autorNome, onReply }) {
         <div style={styles.attachHint}>
           Acesso restrito — você só pode acompanhar e responder neste processo específico, até que uma decisão final seja dada.
         </div>
-        <div style={{ marginTop: 12, fontWeight: 700, fontFamily: "'Fraunces', serif", fontSize: 17 }}>
+        <div style={{ marginTop: 12, fontWeight: 700, fontFamily: "'Nunito', serif", fontSize: 17 }}>
           {processNumberLabel(processo)} — {processo.title}
         </div>
         <div style={styles.timeline}>
@@ -2271,19 +2266,19 @@ function LoginScreen({
         .lp-lado::before{content:'';position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,0.10);}
         .lp-lado::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);}
         .lp-logo{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
-        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:30px;font-size:0;color:transparent;background:url(/icons/logo-128.png) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(52,211,153,0.28);}
+        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',serif;font-weight:700;font-size:30px;font-size:0;color:transparent;background:url(/icons/logo-128.png) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(52,211,153,0.28);}
         .lp-logo-txt{display:flex;flex-direction:column;gap:5px;}
-        .lp-logo-txt b{font-size:26px;line-height:1;letter-spacing:-0.3px;font-family:'Fraunces',serif;}
+        .lp-logo-txt b{font-size:26px;line-height:1;letter-spacing:-0.3px;font-family:'Nunito',serif;}
         .lp-logo-txt small{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6EE7B7;}
         .lp-texto{position:relative;z-index:1;max-width:460px;}
-        .lp-texto h1{color:#fff;font-family:'Fraunces',serif;font-size:38px;line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-0.5px;}
+        .lp-texto h1{color:#fff;font-family:'Nunito',serif;font-size:38px;line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-0.5px;}
         .lp-texto h1 span{background:linear-gradient(90deg,#6EE7B7,#A7F3D0);-webkit-background-clip:text;background-clip:text;color:transparent;}
         .lp-texto p{margin:0 0 26px;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.74);}
         .lp-itens{display:grid;gap:11px;}
         .lp-itens div{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.88);}
         .lp-itens i{font-style:normal;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.14);font-size:16px;}
         .lp-rodape{position:relative;z-index:1;font-size:12px;color:rgba(255,255,255,0.50);}
-        .lp-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;background:#F4F6FA;overflow:auto;}
+        .lp-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;background:#F0F7F2;overflow:auto;}
         @media (max-width:860px){
           .lp-login{flex-direction:column}
           .lp-lado{flex:none;padding:26px 24px 30px;}
@@ -7416,7 +7411,7 @@ className="sb-item" data-sb="manual"
             <div style={styles.modalHeader}>
               <div>
                 <div style={styles.modalStampLabel}>Andamento respondido</div>
-                <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>Como fica o status agora?</div>
+                <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>Como fica o status agora?</div>
               </div>
               <button style={styles.iconBtn} onClick={() => setGuidedStatusPrompt(null)}>
                 <X size={16} />
@@ -7467,7 +7462,7 @@ className="sb-item" data-sb="manual"
               <div style={styles.modalHeader}>
                 <div>
                   <div style={styles.modalStampLabel}>Execução Travada</div>
-                  <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>
+                  <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>
                     De qual andamento este depende?
                   </div>
                 </div>
@@ -7510,7 +7505,7 @@ className="sb-item" data-sb="manual"
             <div style={styles.modalHeader}>
               <div>
                 <div style={styles.modalStampLabel}>Menu</div>
-                <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>Favoritos</div>
+                <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>Favoritos</div>
               </div>
               <button style={styles.iconBtn} onClick={() => setShowFavoritosModal(false)}>
                 <X size={16} />
@@ -7572,7 +7567,7 @@ className="sb-item" data-sb="manual"
               <div style={styles.modalHeader}>
                 <div>
                   <div style={styles.modalStampLabel}>Filtros</div>
-                  <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>Refinar lista de processos</div>
+                  <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>Refinar lista de processos</div>
                 </div>
                 <button style={styles.iconBtn} onClick={() => setShowFiltersPanel(false)}>
                   <X size={16} />
@@ -7802,7 +7797,7 @@ className="sb-item" data-sb="manual"
             <div style={styles.modalHeader}>
               <div>
                 <div style={styles.modalStampLabel}>Em Acompanhamento</div>
-                <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>O que está sendo acompanhado?</div>
+                <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>O que está sendo acompanhado?</div>
               </div>
               <button
                 style={styles.iconBtn}
@@ -7871,7 +7866,7 @@ className="sb-item" data-sb="manual"
               <div style={styles.modalHeader}>
                 <div>
                   <div style={styles.modalStampLabel}>Andamento liberado</div>
-                  <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>
+                  <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>
                     O andamento nº {plainNumber(travadoDecisionPrompt.seq)} ainda vai ser executado?
                   </div>
                 </div>
@@ -8455,7 +8450,7 @@ function ListView({
                     {meta.label}
                   </span>
                 </div>
-                <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, margin: "6px 0 8px", color: isFazerUrgente ? "#FDE047" : INK, wordBreak: "normal", overflowWrap: "anywhere" }}>
+                <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, margin: "6px 0 8px", color: isFazerUrgente ? "#FDE047" : INK, wordBreak: "normal", overflowWrap: "anywhere" }}>
                   {p.title}
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, fontSize: 12 }}>
@@ -8881,7 +8876,7 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: 13, color: corTipo }}>{processNumberLabel(p)}</span>
                 <span style={{ ...statusPillStyle(meta), fontSize: 11, fontWeight: 600, padding: "2px 9px" }}>{meta.label}</span>
               </div>
-              <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere", textDecoration: it.feito ? "line-through" : "none", opacity: it.feito ? 0.65 : 1 }}>{p.title}</div>
+              <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere", textDecoration: it.feito ? "line-through" : "none", opacity: it.feito ? 0.65 : 1 }}>{p.title}</div>
             </>
           ) : (
             <div style={{ color: MUTED, fontSize: 13 }}>Este processo não existe mais.</div>
@@ -8907,7 +8902,7 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
       <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff", boxShadow: "0 4px 14px rgba(18, 161, 80,0.3)" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>🗓️ Processos da Semana</div>
+        <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 26 }}>🗓️ Processos da Semana</div>
         <div style={{ fontSize: 13.5, opacity: 0.85, marginTop: 2 }}>Semana de {fmt(ini)} a {fmt(fim)} — os processos em que você vai trabalhar.</div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14 }}>
           <div style={{ flex: 1, height: 8, background: "rgba(255,255,255,0.2)", borderRadius: 4 }}>
@@ -8928,7 +8923,7 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
       )}
 
       <div style={{ marginTop: 14, background: "#fff", border: "1px solid #E3E6EE", borderRadius: 14, padding: 12, boxShadow: "0 1px 4px rgba(20,30,70,0.06)" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 16, marginBottom: 8 }}>➕ Incluir processo na semana</div>
+        <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 16, marginBottom: 8 }}>➕ Incluir processo na semana</div>
         <input style={{ ...styles.input, width: "100%", boxSizing: "border-box" }} placeholder="Digite o número ou o título do processo…" value={busca} onChange={(e) => setBusca(e.target.value)} />
         {q && resultados.length === 0 && <div style={{ color: MUTED, fontSize: 13, marginTop: 8 }}>Nenhum processo encontrado (ou ele já está na semana).</div>}
         {resultados.map((p) => (
@@ -8982,7 +8977,7 @@ function PautaColocarModal({ processo, seqsIniciais, onClose, onConfirm }) {
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>💬 Pauta de Reunião</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18 }}>{processNumberLabel(processo)} — {processo.title}</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18 }}>{processNumberLabel(processo)} — {processo.title}</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -9032,7 +9027,7 @@ function PautaConcluirModal({ item, processo, onClose, onConfirm }) {
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>🗣️ Concluir reunião</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18 }}>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18 }}>
               {processo ? `${processNumberLabel(processo)} — ${processo.title}` : "Processo"}
             </div>
           </div>
@@ -9085,7 +9080,7 @@ function PautaView({ processos, statuses, itens, onSelect, onTirar, onConcluir }
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
       <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>💬 Pauta de Reunião</div>
+        <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 26 }}>💬 Pauta de Reunião</div>
         <div style={{ fontSize: 13.5, opacity: 0.9, marginTop: 2 }}>
           Processos e andamentos para conversar na reunião. A pauta é de todos. Depois de conversar, registre o que foi decidido: vira um andamento no processo.
         </div>
@@ -9109,7 +9104,7 @@ function PautaView({ processos, statuses, itens, onSelect, onTirar, onConcluir }
                   {it.porNome ? `por ${it.porNome} · ` : ""}{fmtDateTime(it.em)}
                 </span>
               </div>
-              <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere", cursor: "pointer" }} onClick={() => onSelect(p.id)}>
+              <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere", cursor: "pointer" }} onClick={() => onSelect(p.id)}>
                 {p.title}
               </div>
               <div style={{ marginTop: 8, background: "#F5F0FF", border: "2px solid #8B5CF6", borderLeft: "8px solid #5B21B6", borderRadius: 10, padding: "9px 12px", fontSize: 14.5 }}>
@@ -9167,7 +9162,7 @@ function ExecutarView({ processos, statuses, lista, onSave, onSelect }) {
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
       <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>▶️ Andamento a Executar</div>
+        <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 26 }}>▶️ Andamento a Executar</div>
         <div style={{ fontSize: 13.5, opacity: 0.85, marginTop: 2 }}>
           Os andamentos que você marcou para executar. Quando o andamento é concluído, ele sai daqui sozinho.
         </div>
@@ -9190,7 +9185,7 @@ function ExecutarView({ processos, statuses, lista, onSave, onSelect }) {
                     <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: 13, color: processNumberColor(p) }}>{processNumberLabel(p)}</span>
                     <span style={{ ...statusPillStyle(meta), fontSize: 11, fontWeight: 600, padding: "2px 9px" }}>{meta.label}</span>
                   </div>
-                  <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere" }}>{p.title}</div>
+                  <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, marginTop: 3, overflowWrap: "anywhere" }}>{p.title}</div>
                 </div>
                 <button
                   style={{ ...styles.secondaryBtn, borderColor: "#E0A9A4", color: DANGER, fontWeight: 700 }}
@@ -9361,7 +9356,7 @@ function PainelView({
               }, 50);
             }}
           >
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 28, lineHeight: 1, color: k.n > 0 ? k.cor : MUTED }}>{k.n}</div>
+            <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 28, lineHeight: 1, color: k.n > 0 ? k.cor : MUTED }}>{k.n}</div>
             <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{k.t}</div>
           </button>
         ))}
@@ -10205,7 +10200,7 @@ function AgendaOperacionalView({ processos, setores, onSelect }) {
           return (
             <div key={dia} style={{ display: "flex", gap: 10, alignItems: "stretch" }}>
               <div style={{ width: 54, flexShrink: 0, borderRadius: 14, background: corDia, color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "6px 0", boxShadow: "0 2px 6px rgba(20,30,70,0.2)" }}>
-                <span style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 24, lineHeight: 1 }}>{dia}</span>
+                <span style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 24, lineHeight: 1 }}>{dia}</span>
                 <span style={{ fontSize: 10.5, textTransform: "uppercase", letterSpacing: 0.5, marginTop: 2 }}>{dataDia.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "")}</span>
               </div>
               <div style={{ flex: 1, minWidth: 0, background: "#fff", border: "1px solid #E3E6EE", borderRadius: 14, padding: 8, boxShadow: "0 1px 4px rgba(20,30,70,0.06)", display: "flex", flexDirection: "column", gap: 4 }}>
@@ -11430,7 +11425,7 @@ function ProcessDetail({
             </div>
           ) : (
           <div className="no-print" ref={composerRef} style={{ background: "#fff", border: "1px solid #E3E6EE", borderLeft: `5px solid ${processTypeInfo(processo).cor === "#0A6B45" ? "#12A150" : processTypeInfo(processo).cor}`, borderRadius: 14, padding: "12px 14px 4px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 16, marginBottom: 10 }}>✍️ Novo andamento</div>
+            <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 16, marginBottom: 10 }}>✍️ Novo andamento</div>
             {replyingEvent && (
               <div style={styles.replyingBar}>
                 <Reply size={12} />
@@ -13446,7 +13441,7 @@ function ProcessDetail({
                                     value={compraNotaFiscal}
                                     onChange={(e) => setCompraNotaFiscal(e.target.value)}
                                   />
-                                  <label style={styles.markConcludedLabel}>
+                                  <label style={{ ...styles.markConcludedLabel, display: "none" }}>
                                     <input type="checkbox" checked={compraEhAtivo} onChange={(e) => setCompraEhAtivo(e.target.checked)} />
                                     É um objeto físico — incluir em Ativos Patrimoniais (Livro Caixa)
                                   </label>
@@ -14045,7 +14040,7 @@ function RemessaProcessoModal({ remessaPrompt, textoOriginal, processos, onClose
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Remeter andamento</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>
               {escolhido ? "Escreva o complemento" : "Pra qual processo?"}
             </div>
           </div>
@@ -14123,7 +14118,7 @@ function DevolverRemessaModal({ processos, prompt, onClose, onConfirm }) {
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Concluir e devolver</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 18.5 }}>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 18.5 }}>
               Resposta para {origem ? processNumberLabel(origem) : "o processo de origem"}
             </div>
           </div>
@@ -14536,7 +14531,7 @@ function SectorsModal({ setores, onClose, onAdd, onRename, onDelete, onSetColor,
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Fluxo de trabalho</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 19.5 }}>Setores</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 19.5 }}>Setores</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -14661,7 +14656,7 @@ function ColaboradoresModal({ colaboradores, onClose, onAdd, onUpdate, onDelete 
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Cadastro</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 19.5 }}>Colaboradores</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 19.5 }}>Colaboradores</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -14811,7 +14806,7 @@ function AssuntosModal({ assuntos, onClose, onAdd, onRename, onDelete }) {
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Classificação</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 19.5 }}>Assuntos</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 19.5 }}>Assuntos</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -14890,7 +14885,7 @@ function UsersModal({ usuarios, onClose, onAdd, onUpdate, onDelete, onUnblock, o
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>Cadastro</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 19.5 }}>Usuários</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 19.5 }}>Usuários</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -14990,7 +14985,7 @@ function StatusesModal({ statuses, allStatuses, sectorName, onClose, onAdd, onUp
         <div style={styles.modalHeader}>
           <div>
             <div style={styles.modalStampLabel}>{sectorName ? `Fluxo de trabalho — ${sectorName}` : "Fluxo de trabalho"}</div>
-            <div style={{ ...styles.modalStamp, fontFamily: "'Fraunces', serif", fontSize: 19.5 }}>Status dos processos</div>
+            <div style={{ ...styles.modalStamp, fontFamily: "'Nunito', serif", fontSize: 19.5 }}>Status dos processos</div>
           </div>
           <button style={styles.iconBtn} onClick={onClose}>
             <X size={16} />
@@ -15061,7 +15056,7 @@ function StatusesModal({ statuses, allStatuses, sectorName, onClose, onAdd, onUp
 }
 
 const fontImports = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 `;
 
 const printStyles = `
@@ -15081,7 +15076,7 @@ html, body { height: 100%; margin: 0; padding: 0; overflow-x: hidden; overscroll
    overscroll-behavior-x corta esse esticamento mesmo que algo ainda tente
    rolar de lado. */
 .rich-editor:empty:before { content: attr(data-placeholder); color: #8B93A3; pointer-events: none; }
-.rich-content blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #5B6472; font-style: italic; }
+.rich-content blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #4E6556; font-style: italic; }
 .rich-content ul, .rich-content ol { margin: 4px 0; padding-left: 22px; }
 .rich-content p { margin: 0 0 6px 0; }
 .rich-content b, .rich-content strong { font-weight: 700; }

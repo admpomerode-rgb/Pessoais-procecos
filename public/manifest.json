@@ -3,7 +3,7 @@
   "short_name": "Pessoais",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F6F7FA",
+  "background_color": "#F0F7F2",
   "theme_color": "#04241A",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

@@ -58,7 +58,7 @@ export function AguardandoView({ processos, setores, onSelect }) {
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: 13, color: corTipo, whiteSpace: "nowrap" }}>{processNumberLabel(p)}</span>
                 <span style={{ marginLeft: "auto", fontSize: 11, fontWeight: 700, color: "#92400E", background: "#FEF3C7", borderRadius: 20, padding: "3px 9px" }}>⏳ Aguardando</span>
               </div>
-              <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, margin: "6px 0 8px", overflowWrap: "anywhere" }}>{p.title}</div>
+              <div style={{ fontFamily: "'Nunito', serif", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3, margin: "6px 0 8px", overflowWrap: "anywhere" }}>{p.title}</div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, fontSize: 12 }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#F4F6FF", border: "1px solid #E3E6EE", borderRadius: 20, padding: "3px 10px" }}>
                   <span style={{ ...styles.dot, background: sectorColorForId(p.sectorId, setores), flexShrink: 0 }} /> {sectorLabel(p.sectorId, setores)}
@@ -473,7 +473,7 @@ export function AdminView({
         }}
       >
         <div style={{ fontSize: 12.5, opacity: 0.85 }}>{periodoLabel}</div>
-        <div style={{ fontSize: 32, fontWeight: 700, fontFamily: "'Fraunces', serif" }}>{totalAndamentos}</div>
+        <div style={{ fontSize: 32, fontWeight: 700, fontFamily: "'Nunito', serif" }}>{totalAndamentos}</div>
         <div style={{ fontSize: 12.5, opacity: 0.85 }}>andamento{totalAndamentos !== 1 ? "s" : ""} adicionado{totalAndamentos !== 1 ? "s" : ""}</div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -485,7 +485,7 @@ export function AdminView({
           ["Prazos não cumpridos", prazosNaoCumpridos, DANGER],
         ].map(([label, valor, cor]) => (
           <div key={label} style={{ background: "rgba(0,0,0,0.03)", borderRadius: 10, padding: "12px 14px" }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: cor, fontFamily: "'Fraunces', serif" }}>{valor}</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: cor, fontFamily: "'Nunito', serif" }}>{valor}</div>
             <div style={{ fontSize: 12, color: MUTED, marginTop: 2 }}>{label}</div>
           </div>
         ))}
@@ -878,7 +878,7 @@ export function AtividadeView({ processos, onSelect }) {
           <button key={p.id + "-" + e.seq + "-" + i} style={{ ...styles.activityCard, fontSize: 14.5, borderLeft: `5px solid ${p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#12A150"}`, borderRadius: 14, boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }} onClick={() => onSelect(p.id)}>
             <div style={styles.activityCardTop}>
               <span style={{ ...styles.taskRowNumber, fontSize: 16.5, color: processNumberColor(p) }}>{processNumberLabel(p)}</span>
-              <span style={{ ...styles.activityCardProcTitle, fontSize: 15, fontFamily: "'Fraunces', serif", fontWeight: 600 }}>{p.title}</span>
+              <span style={{ ...styles.activityCardProcTitle, fontSize: 15, fontFamily: "'Nunito', serif", fontWeight: 600 }}>{p.title}</span>
               <span style={{ ...styles.activityCardDate, fontSize: 13 }}>{fmtDateTime(e.date)}</span>
             </div>
             <div style={{ ...styles.activityCardBody, fontSize: 14.5 }}>{htmlToPlainText(e.description) || "(sem descrição)"}</div>
@@ -1250,7 +1250,7 @@ export function ManualView({ manualOverrides, isAdmin, onSaveOverride }) {
       {secoesFiltradas.map((s) => (
         <div key={s.id} id={`manual-${s.id}`} style={{ ...styles.desempenhoCard, padding: 16, marginBottom: 14, scrollMarginTop: 20 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, marginBottom: 8 }}>
-            <div style={{ fontWeight: 700, fontSize: 15.5, fontFamily: "'Fraunces', serif" }}>{s.title}</div>
+            <div style={{ fontWeight: 700, fontSize: 15.5, fontFamily: "'Nunito', serif" }}>{s.title}</div>
             {isAdmin && editandoId !== s.id && (
               <button
                 className="no-print"

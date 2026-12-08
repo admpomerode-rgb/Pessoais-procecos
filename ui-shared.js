@@ -21,7 +21,7 @@ export const DEFAULT_STATUSES = [
 ];
 
 export function statusMeta(id, statuses) {
-  return (statuses || DEFAULT_STATUSES).find((s) => s.id === id) || (statuses || DEFAULT_STATUSES)[0] || { id, label: id, color: "#5B6472" };
+  return (statuses || DEFAULT_STATUSES).find((s) => s.id === id) || (statuses || DEFAULT_STATUSES)[0] || { id, label: id, color: "#4E6556" };
 }
 
 // Converte o HTML de um andamento (do editor de texto rico) pra texto puro,
@@ -56,16 +56,16 @@ export function contrastTextColor(bgHex) {
 export const INK = "#04241A";
 export const PAPER = "#FFFFFF";
 export const SURFACE = "#FFFFFF";
-export const TINT = "#EEF3FD";
-export const BORDER = "#E1E4EB";
+export const TINT = "#E6F6EC";
+export const BORDER = "#CFE5D6";
 export const ACCENT = "#12A150";
 export const ACCENT2 = "#0A6B45";
-export const MUTED = "#5B6472";
+export const MUTED = "#4E6556";
 export const GRAY = "#6B7280";
 export const DANGER = "#B3261E";
 export const WARNING_ORANGE = "#C2410C";
 export const REPLY_BLUE = "#2F6FED";
-export const BADGE_BLUE_LIGHT = "#D6E4FA";
+export const BADGE_BLUE_LIGHT = "#CDEFD9";
 export const SUCCESS_GREEN = "#1D7A46";
 
 export const styles = {
@@ -110,7 +110,7 @@ export const styles = {
     gap: 4,
     boxShadow: "0 20px 60px rgba(0,0,0,0.1)",
   },
-  loginTitle: { fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 600, marginTop: 10, textAlign: "center" },
+  loginTitle: { fontFamily: "'Nunito', serif", fontSize: 20, fontWeight: 600, marginTop: 10, textAlign: "center" },
   loginSub: { fontSize: 12.5, color: MUTED, marginBottom: 16, textAlign: "center" },
   loginStack: { display: "flex", flexDirection: "column", alignItems: "center", gap: 18, width: "min(360px, 100%)" },
   loginGreetingCard: {
@@ -126,7 +126,7 @@ export const styles = {
     boxSizing: "border-box",
   },
   loginGreetingBig: {
-    fontFamily: "'Fraunces', serif",
+    fontFamily: "'Nunito', serif",
     fontSize: 26,
     fontWeight: 600,
     color: "#FFFFFF",
@@ -163,7 +163,7 @@ export const styles = {
   sidebarHeader: { padding: "18px 16px 12px", borderBottom: `1px solid ${BORDER}` },
   brandRow: { display: "flex", alignItems: "center", gap: 10, marginBottom: 14 },
   brandMark: { width: 34, height: 34, background: "url(/icons/logo-128.png) center / contain no-repeat", color: "transparent", fontSize: 0, flexShrink: 0 },
-  brandTitle: { fontFamily: "'Fraunces', serif", fontSize: 18, fontWeight: 600, lineHeight: 1.1 },
+  brandTitle: { fontFamily: "'Nunito', serif", fontSize: 18, fontWeight: 600, lineHeight: 1.1 },
   brandSub: { fontSize: 13, color: MUTED, marginTop: 2 },
   newBtn: { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 0", background: ACCENT, color: "#fff", border: "none", borderRadius: 7, fontSize: 14.5, fontWeight: 500, cursor: "pointer", fontFamily: "'Inter', sans-serif" },
   quickSearchTriggerBtn: {
@@ -393,7 +393,7 @@ export const styles = {
     padding: "4px 6px",
   },
   archiveHeader: { display: "flex", alignItems: "center", gap: 8, margin: "12px 0 16px" },
-  archiveHeaderTitle: { fontFamily: "'Fraunces', serif", fontSize: 19.5, fontWeight: 600 },
+  archiveHeaderTitle: { fontFamily: "'Nunito', serif", fontSize: 19.5, fontWeight: 600 },
   table: { width: "100%", borderCollapse: "collapse", fontSize: 14.5 },
   th: { textAlign: "left", fontSize: 12.5, textTransform: "uppercase", letterSpacing: 0.4, color: MUTED, padding: "10px 12px", borderBottom: `1px solid ${BORDER}` },
   tr: { cursor: "pointer", borderBottom: `1px solid ${BORDER}` },
@@ -455,7 +455,7 @@ export const styles = {
   },
   concludeBtn: { display: "flex", alignItems: "center", gap: 6, border: "none", background: SUCCESS_GREEN, color: "#fff", borderRadius: 7, padding: "8px 14px", fontSize: 14, cursor: "pointer", fontFamily: "'Inter', sans-serif", fontWeight: 500 },
   titleInput: {
-    fontFamily: "'Fraunces', serif",
+    fontFamily: "'Nunito', serif",
     fontSize: 25.5,
     fontWeight: 600,
     border: "none",
@@ -665,7 +665,7 @@ export const styles = {
   },
   checklistHeader: { display: "flex", alignItems: "center", gap: 8, marginBottom: 12 },
   checklistNameBtn: {
-    fontFamily: "'Fraunces', serif",
+    fontFamily: "'Nunito', serif",
     fontSize: 17,
     fontWeight: 600,
     color: INK,
@@ -676,7 +676,7 @@ export const styles = {
     textAlign: "left",
   },
   checklistNameInput: {
-    fontFamily: "'Fraunces', serif",
+    fontFamily: "'Nunito', serif",
     fontSize: 17,
     fontWeight: 600,
     color: INK,
@@ -766,7 +766,7 @@ export const styles = {
 
   timelineSection: { marginTop: 28, borderTop: `1px solid ${BORDER}`, paddingTop: 20 },
   timelineHeader: { display: "flex", alignItems: "center", gap: 8, marginBottom: 16 },
-  timelineTitle: { fontFamily: "'Fraunces', serif", fontSize: 17.5, fontWeight: 600 },
+  timelineTitle: { fontFamily: "'Nunito', serif", fontSize: 17.5, fontWeight: 600 },
   timelineCount: { marginLeft: "auto", fontSize: 13, color: MUTED },
   timeline: { marginTop: 20 },
   loadMoreBtn: {
@@ -869,8 +869,8 @@ export const styles = {
   },
   decisionBoxIntermediaria: { border: `1.5px solid ${ACCENT2}`, borderRadius: 12, padding: 0, background: "#fff", overflow: "hidden" },
   decisionBoxFinal: { border: "1.5px solid #C9993A", borderRadius: 14, padding: 0, background: "linear-gradient(135deg, #1B2236, #07090F)", overflow: "hidden", boxShadow: "0 4px 14px rgba(0,0,0,0.25)" },
-  decisionHeaderIntermediaria: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Fraunces', serif", fontSize: 15.5, fontWeight: 600, color: ACCENT2, padding: "10px 16px", background: "#F0F4FF", borderBottom: "1px solid #C8F0D8" },
-  decisionHeaderFinal: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Fraunces', serif", fontSize: 15.5, fontWeight: 600, color: "#F3D58A", padding: "10px 16px", borderBottom: "1px solid rgba(201,153,58,0.55)" },
+  decisionHeaderIntermediaria: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Nunito', serif", fontSize: 15.5, fontWeight: 600, color: ACCENT2, padding: "10px 16px", background: "#F0F4FF", borderBottom: "1px solid #C8F0D8" },
+  decisionHeaderFinal: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Nunito', serif", fontSize: 15.5, fontWeight: 600, color: "#F3D58A", padding: "10px 16px", borderBottom: "1px solid rgba(201,153,58,0.55)" },
   decisionTextIntermediaria: { fontFamily: "'Tinos', 'Times New Roman', Times, serif", fontSize: 15.5, lineHeight: 1.6, color: INK },
   decisionTextFinal: { fontFamily: "'Tinos', 'Times New Roman', Times, serif", fontSize: 16.5, fontWeight: 700, lineHeight: 1.65, color: "#fff" },
   decisionBody: { padding: "12px 16px 8px" },
@@ -1387,7 +1387,7 @@ export const styles = {
   decisionHubTitle: { fontSize: 14.5, color: INK, fontWeight: 500, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" },
   decisionHubSnippet: { fontSize: 12.5, color: MUTED, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   sectorsHomeHeader: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20, gap: 12 },
-  sectorsHomeTitle: { fontFamily: "'Fraunces', serif", fontSize: 21.5, fontWeight: 600 },
+  sectorsHomeTitle: { fontFamily: "'Nunito', serif", fontSize: 21.5, fontWeight: 600 },
   sectorsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 },
   sectorCard: { display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", borderRadius: 10, border: `1px solid ${BORDER}`, background: SURFACE, cursor: "pointer", textAlign: "left" },
   sectorCardIcon: { width: 38, height: 38, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
