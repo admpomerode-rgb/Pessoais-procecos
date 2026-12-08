@@ -2366,19 +2366,19 @@ function getGreeting(hour) {
 
 const DAY_PERIOD_SCENES = {
   night: {
-    background: "radial-gradient(ellipse 90% 60% at 75% -10%, rgba(230,225,210,0.16) 0%, rgba(230,225,210,0) 55%), linear-gradient(180deg, #05070F 0%, #0A0F24 35%, #121A3A 65%, #1A2348 100%)",
+    background: "radial-gradient(ellipse 90% 60% at 75% -10%, rgba(167,243,208,0.16) 0%, rgba(167,243,208,0) 55%), linear-gradient(180deg, #021A12 0%, #04281C 40%, #07382A 70%, #0A4A36 100%)",
   },
   dawn: {
-    background: "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,214,153,0.55) 0%, rgba(255,182,120,0.15) 45%, rgba(255,182,120,0) 70%), linear-gradient(180deg, #2B3B67 0%, #6B5A8A 35%, #C97B72 65%, #F0A868 90%, #F7CE9A 100%)",
+    background: "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(243,213,138,0.55) 0%, rgba(243,213,138,0.15) 45%, rgba(243,213,138,0) 70%), linear-gradient(180deg, #0A3D2C 0%, #11694A 40%, #3C9A6C 70%, #8DBF86 100%)",
   },
   day: {
-    background: "radial-gradient(ellipse 60% 70% at 82% 15%, rgba(255,250,230,0.85) 0%, rgba(255,250,230,0.25) 30%, rgba(255,250,230,0) 55%), linear-gradient(180deg, #3E7FCB 0%, #5B9BDB 45%, #8FC2E8 75%, #C8E4F2 100%)",
+    background: "radial-gradient(ellipse 60% 70% at 82% 15%, rgba(243,213,138,0.55) 0%, rgba(243,213,138,0.18) 30%, rgba(243,213,138,0) 55%), linear-gradient(180deg, #0B5D3F 0%, #12804F 45%, #1FA060 75%, #4BBF85 100%)",
   },
   sunset: {
-    background: "radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255,200,140,0.6) 0%, rgba(240,140,90,0.2) 45%, rgba(240,140,90,0) 70%), linear-gradient(180deg, #233C66 0%, #7A4F72 40%, #C9614E 68%, #EF9856 88%, #F7C589 100%)",
+    background: "radial-gradient(ellipse 70% 55% at 50% 100%, rgba(243,180,90,0.55) 0%, rgba(243,180,90,0.18) 45%, rgba(243,180,90,0) 70%), linear-gradient(180deg, #073B2A 0%, #0E5A3E 45%, #5E8E4E 75%, #C9993A 100%)",
   },
   dusk: {
-    background: "radial-gradient(ellipse 70% 45% at 50% 105%, rgba(190,110,110,0.35) 0%, rgba(190,110,110,0) 60%), linear-gradient(180deg, #0C0F26 0%, #241C3E 40%, #4A2C4F 70%, #7A3B4C 100%)",
+    background: "radial-gradient(ellipse 70% 45% at 50% 105%, rgba(201,153,58,0.30) 0%, rgba(201,153,58,0) 60%), linear-gradient(180deg, #03170F 0%, #062A1E 45%, #0A3D2C 75%, #124F3A 100%)",
   },
 };
 
@@ -6399,15 +6399,15 @@ export default function WorkflowApp() {
           <div style={styles.brandRow}>
             <div style={styles.brandMark}>§</div>
             <div>
-              <div style={styles.brandTitle}>Processos Pessoais</div>
-              <div style={styles.brandSub}>{visibleProcessos.length} ativos</div>
+              <div style={{ ...styles.brandTitle, color: "#fff" }}>Processos Pessoais</div>
+              <div style={{ ...styles.brandSub, color: "#A7F3D0" }}>{visibleProcessos.length} ativos</div>
             </div>
             {isMobile ? (
-              <button style={{ ...styles.iconBtn, marginLeft: "auto" }} onClick={() => setSidebarOpen(false)}>
+              <button style={{ ...styles.iconBtn, marginLeft: "auto", background: "rgba(255,255,255,0.16)", color: "#fff" }} onClick={() => setSidebarOpen(false)}>
                 <X size={16} />
               </button>
             ) : (
-              <button style={{ ...styles.iconBtn, marginLeft: "auto" }} onClick={() => setSidebarCollapsed(true)} title="Minimizar barra lateral">
+              <button style={{ ...styles.iconBtn, marginLeft: "auto", background: "rgba(255,255,255,0.16)", color: "#fff" }} onClick={() => setSidebarCollapsed(true)} title="Minimizar barra lateral">
                 <ChevronLeft size={16} />
               </button>
             )}
