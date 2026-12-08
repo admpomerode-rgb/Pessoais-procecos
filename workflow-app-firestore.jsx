@@ -6539,6 +6539,7 @@ export default function WorkflowApp() {
               border: view === "semana" ? "2px solid #C9993A" : "2px solid transparent",
               boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
               marginBottom: 4,
+              display: "none",
             }}
             onClick={() => {
               setView("semana");
@@ -6562,6 +6563,7 @@ export default function WorkflowApp() {
               border: view === "pauta" ? "2px solid #C9993A" : "2px solid transparent",
               boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
               marginBottom: 4,
+              display: "none",
             }}
             onClick={() => {
               setView("pauta");
@@ -6585,6 +6587,7 @@ export default function WorkflowApp() {
               border: view === "executar" ? "2px solid #C9993A" : "2px solid transparent",
               boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
               marginBottom: 4,
+              display: "none",
             }}
             onClick={() => {
               setView("executar");
