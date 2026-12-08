@@ -12080,11 +12080,9 @@ function ProcessDetail({
               const meta = statusMeta(processo.status, statuses);
               const itens = [
                 { k: "Status", v: <span style={{ display: "inline-block", background: meta.color, color: contrastTextColor(meta.color), borderRadius: 20, padding: "3px 12px", fontSize: 13, fontWeight: 700 }}>{meta.label}</span> },
-                { k: "Setor", v: <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ ...styles.dot, background: sectorColorForId(processo.sectorId, setores) }} />{sectorLabel(processo.sectorId, setores)}</span> },
                 { k: "Prioridade", v: PRIORITIES.find((pr) => pr.id === processo.priority)?.label || "—" },
                 processo.responsible ? { k: "Responsável", v: processo.responsible } : null,
                 processo.dueDate ? { k: "Prazo", v: fmtDate(processo.dueDate) } : null,
-                { k: "Categoria", v: processTypeInfo(processo).label.charAt(0) + processTypeInfo(processo).label.slice(1).toLowerCase() },
                 processo.assuntoId && assuntos.find((x) => x.id === processo.assuntoId) ? { k: "Assunto", v: assuntos.find((x) => x.id === processo.assuntoId).name } : null,
               ].filter(Boolean);
               return itens.map((it) => (
@@ -12113,26 +12111,6 @@ function ProcessDetail({
             </span>
           </div>
         )}
-        <AtivosVinculadosCapa
-          processo={processo}
-          catalogo={ativosCatalogo || []}
-          onChange={(lista) => onSetAtivosVinculados && onSetAtivosVinculados(processo.id, lista)}
-          extra={
-            <>
-              <button
-                style={{ background: "rgba(255,255,255,0.18)", color: "#fff", border: "1px dashed rgba(255,255,255,0.5)", borderRadius: 20, padding: "5px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
-                onClick={() => onColocarPauta([])}
-              >
-                💬 Levar para a pauta da reunião
-              </button>
-              {pautaDoProcesso.length > 0 && (
-                <span style={{ fontSize: 12.5, color: "#E9DDFF", fontWeight: 700 }}>
-                  Já está na pauta{pautaDoProcesso.some((i) => i.assunto) ? `: ${pautaDoProcesso.filter((i) => i.assunto).map((i) => i.assunto).join(" · ")}` : ""}
-                </span>
-              )}
-            </>
-          }
-        />
         {processo.origemCI && onAbrirOportunidade && (
           <button className="no-print" style={styles.parentTag} onClick={onAbrirOportunidade}>
             <Link2 size={11} /> Veio de uma oportunidade da Central de Inteligência — abrir a oportunidade

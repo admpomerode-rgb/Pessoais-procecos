@@ -21,7 +21,9 @@ export const DEFAULT_STATUSES = [
 ];
 
 export function statusMeta(id, statuses) {
-  return (statuses || DEFAULT_STATUSES).find((s) => s.id === id) || (statuses || DEFAULT_STATUSES)[0] || { id, label: id, color: "#4E6556" };
+  const achado = (statuses || DEFAULT_STATUSES).find((s) => s.id === id) || (statuses || DEFAULT_STATUSES)[0] || { id, label: id, color: "#4E6556" };
+  // Neste app "Em andamento" fica sempre laranja (no banco compartilhado com o Livro ele é roxo).
+  return achado.id === "andamento" ? { ...achado, color: "#F97316" } : achado;
 }
 
 // Converte o HTML de um andamento (do editor de texto rico) pra texto puro,
