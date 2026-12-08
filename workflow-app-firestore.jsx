@@ -3292,6 +3292,11 @@ export default function WorkflowApp() {
     return (
       <div style={styles.loadingScreen}>
         <div style={styles.loadingStamp}>Carregando processos…</div>
+        {saveError && authUser && (
+          <div style={{ marginTop: 24, maxWidth: 520, padding: "16px 20px", background: "#ff6347", color: "#ffeb3b", borderRadius: 10, fontSize: 16, fontWeight: 700, textAlign: "center", lineHeight: 1.4 }}>
+            Não consegui carregar os dados: {saveError.message || "erro desconhecido"}
+          </div>
+        )}
       </div>
     );
   }
