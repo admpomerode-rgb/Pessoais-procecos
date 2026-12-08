@@ -164,7 +164,7 @@ export const styles = {
   },
   sidebarHeader: { padding: "18px 16px 12px", borderBottom: `1px solid ${BORDER}`, background: "linear-gradient(160deg, #04241A 0%, #0B5D3F 100%)", color: "#fff" },
   brandRow: { display: "flex", alignItems: "center", gap: 10, marginBottom: 14 },
-  brandMark: { width: 34, height: 34, background: "url(/icons/logo-128.png) center / contain no-repeat", color: "transparent", fontSize: 0, flexShrink: 0 },
+  brandMark: { width: 34, height: 34, background: "url(/icons/logo-v2-128.png) center / contain no-repeat", color: "transparent", fontSize: 0, flexShrink: 0 },
   brandTitle: { fontFamily: "'Nunito', serif", fontSize: 18, fontWeight: 600, lineHeight: 1.1 },
   brandSub: { fontSize: 13, color: MUTED, marginTop: 2 },
   newBtn: { width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 0", background: ACCENT, color: "#fff", border: "none", borderRadius: 7, fontSize: 14.5, fontWeight: 500, cursor: "pointer", fontFamily: "'Inter', sans-serif" },

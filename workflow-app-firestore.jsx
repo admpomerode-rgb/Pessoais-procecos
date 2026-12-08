@@ -2266,7 +2266,7 @@ function LoginScreen({
         .lp-lado::before{content:'';position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,0.10);}
         .lp-lado::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);}
         .lp-logo{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
-        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',serif;font-weight:700;font-size:30px;font-size:0;color:transparent;background:url(/icons/logo-128.png) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(52,211,153,0.28);}
+        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',serif;font-weight:700;font-size:30px;font-size:0;color:transparent;background:url(/icons/logo-v2-128.png) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(52,211,153,0.28);}
         .lp-logo-txt{display:flex;flex-direction:column;gap:5px;}
         .lp-logo-txt b{font-size:26px;line-height:1;letter-spacing:-0.3px;font-family:'Nunito',serif;}
         .lp-logo-txt small{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6EE7B7;}
