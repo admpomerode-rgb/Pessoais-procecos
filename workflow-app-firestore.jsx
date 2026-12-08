@@ -109,7 +109,7 @@ class ErrorBoundary extends React.Component {
             borderRadius: 12,
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 12.5,
-            color: "#0B0D14",
+            color: "#04241A",
             whiteSpace: "pre-wrap",
             wordBreak: "break-word",
           }}
@@ -123,7 +123,7 @@ class ErrorBoundary extends React.Component {
             style={{
               marginTop: 14,
               padding: "8px 14px",
-              background: "#0B0D14",
+              background: "#04241A",
               color: "#fff",
               border: "none",
               borderRadius: 8,
@@ -283,10 +283,10 @@ const ADMINISTRATIVO_SECTOR_ID = "setor-administrativo-fixo";
 const MANUTENCAO_SECTOR_ID = "setor-manutencao-fixo";
 
 const COLOR_PRESETS = [
-  "#1E49E2",
-  "#0B2E86",
+  "#12A150",
+  "#0A6B45",
   "#2F6FED",
-  "#0B0D14",
+  "#04241A",
   "#5B6472",
   "#B3261E",
   "#1D7A46",
@@ -740,7 +740,7 @@ function buildProcessoHtml(processo, statuses, setores) {
 <meta charset="utf-8" />
 <title>${escapeHtml(processo.number)} — ${escapeHtml(processo.title)}</title>
 <style>
-  body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #12141A; max-width: 780px; margin: 0 auto; }
+  body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #06281D; max-width: 780px; margin: 0 auto; }
   h1 { font-size: 20px; margin-bottom: 4px; }
   .meta { color: #5B6472; font-size: 13px; margin-bottom: 20px; }
   .desc { border: 1px solid #DEDBCF; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
@@ -798,7 +798,7 @@ function buildBulkHtml(processos, statuses, setores) {
 <meta charset="utf-8" />
 <title>Exportação de ${processos.length} processo(s)</title>
 <style>
-  body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #12141A; max-width: 780px; margin: 0 auto; }
+  body { font-family: Arial, Helvetica, sans-serif; padding: 32px; color: #06281D; max-width: 780px; margin: 0 auto; }
   h1 { font-size: 20px; margin-bottom: 4px; }
   .meta { color: #5B6472; font-size: 13px; margin-bottom: 20px; }
   .desc { border: 1px solid #DEDBCF; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
@@ -809,7 +809,7 @@ function buildBulkHtml(processos, statuses, setores) {
   ul, ol { margin: 4px 0; padding-left: 22px; }
   blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid #DEDBCF; color: #5B6472; font-style: italic; }
   .processo { margin-bottom: 48px; }
-  .processo:not(:first-child) { border-top: 3px double #12141A; padding-top: 32px; page-break-before: always; }
+  .processo:not(:first-child) { border-top: 3px double #06281D; padding-top: 32px; page-break-before: always; }
   .howto { background: #EEF3FD; border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; font-size: 12.5px; color: #333; }
   @media print { .howto { display: none; } body { padding: 0; } }
 </style>
@@ -1641,9 +1641,9 @@ function OrdemLivroCaixaCampos({ ativosVinculados, lancamentosCatalogo, value, o
           {lancamentosCatalogo.length === 0 ? (
             <div style={styles.attachHint}>A lista de lançamentos ainda não chegou. Sincronize no Livro Caixa (Integração — Livro de Processos).</div>
           ) : v.lancamentoId ? (
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, background: "#F4F7FF", border: "1px solid #C9D6FF", borderRadius: 10, padding: "8px 12px", fontSize: 13.5 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, background: "#F4F7FF", border: "1px solid #C8F0D8", borderRadius: 10, padding: "8px 12px", fontSize: 13.5 }}>
               <span>🧾 {v.lancamentoDescricao}</span>
-              <button style={{ background: "none", border: "none", cursor: "pointer", color: "#1E49E2" }} onClick={() => set({ lancamentoId: "", lancamentoDescricao: "" })}>trocar</button>
+              <button style={{ background: "none", border: "none", cursor: "pointer", color: "#12A150" }} onClick={() => set({ lancamentoId: "", lancamentoDescricao: "" })}>trocar</button>
             </div>
           ) : (
             <>
@@ -1703,8 +1703,8 @@ function normalizeData(raw) {
       setores = [{ id: fixedId, name, fixed: true, color }, ...setores];
     }
   }
-  ensureFixedSector(FINANCEIRO_SECTOR_ID, "Financeiro", "#1E49E2");
-  ensureFixedSector(ADMINISTRATIVO_SECTOR_ID, "Administrativo", "#0B0D14");
+  ensureFixedSector(FINANCEIRO_SECTOR_ID, "Financeiro", "#12A150");
+  ensureFixedSector(ADMINISTRATIVO_SECTOR_ID, "Administrativo", "#04241A");
   ensureFixedSector(MANUTENCAO_SECTOR_ID, "Manutenção e Limpeza", "#0E7490");
   const colaboradores = Array.isArray(raw?.colaboradores)
     ? raw.colaboradores.map((c) => ({ ...c, email: c.email ?? "" }))
@@ -2267,17 +2267,17 @@ function LoginScreen({
         body{margin:0}
         .lp-login{flex-direction:row}
         .lp-lado{flex:1.15;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px;color:#fff;font-family:'Inter',system-ui,sans-serif;
-          background:radial-gradient(900px 500px at 8% 0%, rgba(45,212,191,0.30), transparent 60%), radial-gradient(700px 500px at 100% 100%, rgba(59,130,246,0.38), transparent 60%), linear-gradient(160deg,#0F2A5C 0%,#0B1B3D 55%,#0B1220 100%);}
+          background:radial-gradient(900px 500px at 8% 0%, rgba(52,211,153,0.30), transparent 60%), radial-gradient(700px 500px at 100% 100%, rgba(18,161,80,0.38), transparent 60%), linear-gradient(160deg,#0B4A32 0%,#06281D 55%,#04180F 100%);}
         .lp-lado::before{content:'';position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,0.10);}
         .lp-lado::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);}
         .lp-logo{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
-        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:30px;color:#0B1B3D;background:linear-gradient(135deg,#5EEAD4,#60A5FA);box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(45,212,191,0.28);}
+        .lp-marca{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:30px;font-size:0;color:transparent;background:url(/icons/logo-128.png) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.14),0 0 46px rgba(52,211,153,0.28);}
         .lp-logo-txt{display:flex;flex-direction:column;gap:5px;}
         .lp-logo-txt b{font-size:26px;line-height:1;letter-spacing:-0.3px;font-family:'Fraunces',serif;}
-        .lp-logo-txt small{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5EEAD4;}
+        .lp-logo-txt small{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6EE7B7;}
         .lp-texto{position:relative;z-index:1;max-width:460px;}
         .lp-texto h1{color:#fff;font-family:'Fraunces',serif;font-size:38px;line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-0.5px;}
-        .lp-texto h1 span{background:linear-gradient(90deg,#5EEAD4,#93C5FD);-webkit-background-clip:text;background-clip:text;color:transparent;}
+        .lp-texto h1 span{background:linear-gradient(90deg,#6EE7B7,#A7F3D0);-webkit-background-clip:text;background-clip:text;color:transparent;}
         .lp-texto p{margin:0 0 26px;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.74);}
         .lp-itens{display:grid;gap:11px;}
         .lp-itens div{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.88);}
@@ -6467,7 +6467,7 @@ export default function WorkflowApp() {
                           textAlign: "left",
                           padding: "10px 12px",
                           borderBottom: `1px solid ${BORDER}`,
-                          background: lida ? "transparent" : "rgba(30, 73, 226, 0.05)",
+                          background: lida ? "transparent" : "rgba(18, 161, 80, 0.05)",
                           cursor: "pointer",
                         }}
                       >
@@ -6523,7 +6523,7 @@ export default function WorkflowApp() {
         <div
           style={{
             ...styles.sidebarLinksCol,
-            background: "rgba(30, 73, 226, 0.05)",
+            background: "rgba(18, 161, 80, 0.05)",
             borderRadius: 10,
             padding: 6,
             gap: 2,
@@ -6535,9 +6535,9 @@ export default function WorkflowApp() {
               fontSize: 15,
               fontWeight: 700,
               color: "#fff",
-              background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)",
+              background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)",
               border: view === "semana" ? "2px solid #C9993A" : "2px solid transparent",
-              boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
+              boxShadow: "0 3px 8px rgba(18, 161, 80,0.3)",
               marginBottom: 4,
               display: "none",
             }}
@@ -6559,9 +6559,9 @@ export default function WorkflowApp() {
               fontSize: 15,
               fontWeight: 700,
               color: "#fff",
-              background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)",
+              background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)",
               border: view === "pauta" ? "2px solid #C9993A" : "2px solid transparent",
-              boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
+              boxShadow: "0 3px 8px rgba(18, 161, 80,0.3)",
               marginBottom: 4,
               display: "none",
             }}
@@ -6583,9 +6583,9 @@ export default function WorkflowApp() {
               fontSize: 15,
               fontWeight: 700,
               color: "#fff",
-              background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)",
+              background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)",
               border: view === "executar" ? "2px solid #C9993A" : "2px solid transparent",
-              boxShadow: "0 3px 8px rgba(30,73,226,0.3)",
+              boxShadow: "0 3px 8px rgba(18, 161, 80,0.3)",
               marginBottom: 4,
               display: "none",
             }}
@@ -8413,7 +8413,7 @@ function ListView({
             const isUnread = hasUnreadForUser(p, currentUser, lastSeenByUser);
             const isFazerUrgente = temAndamentoUrgente(p);
             const tipo = processTypeInfo(p);
-            const corTipo = p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#1E49E2";
+            const corTipo = p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#12A150";
             const meta = statusMeta(p.status, statuses);
             const prazoD = prazoMaisProximo(p);
             let prazoTxt = prazoD ? "Prazo " + fmtDate(prazoD.toISOString()) : "Sem prazo";
@@ -8863,14 +8863,14 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
 
   function cartao(it) {
     const p = porId(it.id);
-    const corTipo = p ? (p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#1E49E2") : MUTED;
+    const corTipo = p ? (p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#12A150") : MUTED;
     const meta = p ? statusMeta(p.status, statuses) : null;
     return (
       <div key={it.id} style={{ display: "flex", alignItems: "center", gap: 10, background: it.feito ? "#F2FAF5" : "#fff", border: "1px solid #E3E6EE", borderLeft: `5px solid ${corTipo}`, borderRadius: 14, padding: "10px 12px", marginBottom: 8, boxShadow: "0 1px 4px rgba(20,30,70,0.06)", flexWrap: "wrap" }}>
         <button
           title={it.feito ? "Marcar como não feito" : "Marcar como feito"}
           onClick={() => salvar(itens.map((x) => (x.id === it.id ? { ...x, feito: !x.feito } : x)))}
-          style={{ width: 30, height: 30, borderRadius: "50%", border: `2px solid ${it.feito ? SUCCESS_GREEN : "#C9D6FF"}`, background: it.feito ? SUCCESS_GREEN : "#fff", color: "#fff", fontSize: 16, cursor: "pointer", flexShrink: 0, padding: 0 }}
+          style={{ width: 30, height: 30, borderRadius: "50%", border: `2px solid ${it.feito ? SUCCESS_GREEN : "#C8F0D8"}`, background: it.feito ? SUCCESS_GREEN : "#fff", color: "#fff", fontSize: 16, cursor: "pointer", flexShrink: 0, padding: 0 }}
         >
           {it.feito ? "✓" : ""}
         </button>
@@ -8906,7 +8906,7 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
 
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
-      <div style={{ background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", borderRadius: 14, padding: "18px 20px", color: "#fff", boxShadow: "0 4px 14px rgba(30,73,226,0.3)" }}>
+      <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff", boxShadow: "0 4px 14px rgba(18, 161, 80,0.3)" }}>
         <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>🗓️ Processos da Semana</div>
         <div style={{ fontSize: 13.5, opacity: 0.85, marginTop: 2 }}>Semana de {fmt(ini)} a {fmt(fim)} — os processos em que você vai trabalhar.</div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14 }}>
@@ -8942,13 +8942,13 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
           >
             <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: 12.5, color: processNumberColor(p), whiteSpace: "nowrap" }}>{processNumberLabel(p)}</span>
             <span style={{ flex: 1, minWidth: 0, fontSize: 14, overflowWrap: "anywhere" }}>{p.title}</span>
-            <span style={{ color: "#1E49E2", fontWeight: 700, fontSize: 13 }}>+ Incluir</span>
+            <span style={{ color: "#12A150", fontWeight: 700, fontSize: 13 }}>+ Incluir</span>
           </button>
         ))}
       </div>
 
       {itens.length === 0 ? (
-        <div style={{ marginTop: 14, textAlign: "center", color: MUTED, padding: 24, border: "2px dashed #C9D6FF", borderRadius: 14 }}>
+        <div style={{ marginTop: 14, textAlign: "center", color: MUTED, padding: 24, border: "2px dashed #C8F0D8", borderRadius: 14 }}>
           Nenhum processo na semana ainda. Use a busca acima para incluir os que você vai trabalhar.
         </div>
       ) : (
@@ -8959,7 +8959,7 @@ function SemanaView({ processos, setores, statuses, semana, onSave, onIncluir, o
           return (
             <div key={g.chave || "qualquer"} style={{ marginTop: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <span style={{ background: ehHoje ? "#C2410C" : g.i === -1 ? "#78716C" : "#1E49E2", color: "#fff", borderRadius: 20, padding: "3px 12px", fontSize: 12.5, fontWeight: 800 }}>{g.nome}{ehHoje ? " — HOJE" : ""}</span>
+                <span style={{ background: ehHoje ? "#C2410C" : g.i === -1 ? "#78716C" : "#12A150", color: "#fff", borderRadius: 20, padding: "3px 12px", fontSize: 12.5, fontWeight: 800 }}>{g.nome}{ehHoje ? " — HOJE" : ""}</span>
                 <span style={{ color: MUTED, fontSize: 12.5 }}>{doDia.length} processo{doDia.length > 1 ? "s" : ""}</span>
               </div>
               {doDia.map(cartao)}
@@ -9084,7 +9084,7 @@ function PautaView({ processos, statuses, itens, onSelect, onTirar, onConcluir }
     .filter(Boolean);
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
-      <div style={{ background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
+      <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
         <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>💬 Pauta de Reunião</div>
         <div style={{ fontSize: 13.5, opacity: 0.9, marginTop: 2 }}>
           Processos e andamentos para conversar na reunião. A pauta é de todos. Depois de conversar, registre o que foi decidido: vira um andamento no processo.
@@ -9166,7 +9166,7 @@ function ExecutarView({ processos, statuses, lista, onSave, onSelect }) {
     );
   return (
     <div style={{ ...styles.sectorsHomeWrap, maxWidth: "100%", boxSizing: "border-box" }}>
-      <div style={{ background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
+      <div style={{ background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 14, padding: "18px 20px", color: "#fff" }}>
         <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 26 }}>▶️ Andamento a Executar</div>
         <div style={{ fontSize: 13.5, opacity: 0.85, marginTop: 2 }}>
           Os andamentos que você marcou para executar. Quando o andamento é concluído, ele sai daqui sozinho.
@@ -9176,7 +9176,7 @@ function ExecutarView({ processos, statuses, lista, onSave, onSelect }) {
         </div>
       </div>
       {cartoes.length === 0 ? (
-        <div style={{ marginTop: 14, textAlign: "center", color: MUTED, padding: 24, border: "2px dashed #C9D6FF", borderRadius: 14 }}>
+        <div style={{ marginTop: 14, textAlign: "center", color: MUTED, padding: 24, border: "2px dashed #C8F0D8", borderRadius: 14 }}>
           Nada para executar agora. Abra um processo, marque os andamentos com "☐ Marcar para executar" e toque em "▶️ Botar para executar".
         </div>
       ) : (
@@ -9535,11 +9535,11 @@ function PainelView({
       </div>
 
       {/* NOVO — G. Pendências por setor */}
-      <div id="painel-porSetor" style={{ ...styles.panelSection, marginTop: 14, background: "#fff", border: "1px solid #E3E6EE", borderLeft: "5px solid #1E49E2", borderRadius: 14, padding: "14px 14px 8px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)" }}>
+      <div id="painel-porSetor" style={{ ...styles.panelSection, marginTop: 14, background: "#fff", border: "1px solid #E3E6EE", borderLeft: "5px solid #12A150", borderRadius: 14, padding: "14px 14px 8px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)" }}>
         <div style={styles.panelSectionHeader}>
-          <NavIcone cor="#1E49E2"><FileText size={15} color="#fff" /></NavIcone>
+          <NavIcone cor="#12A150"><FileText size={15} color="#fff" /></NavIcone>
           <span style={styles.timelineTitle}>Pendências por setor</span>
-          <span style={{ marginLeft: "auto", fontSize: 12.5, fontWeight: 700, color: "#fff", background: "#1E49E2", borderRadius: 20, padding: "1px 10px" }}>{ativos.length}</span>
+          <span style={{ marginLeft: "auto", fontSize: 12.5, fontWeight: 700, color: "#fff", background: "#12A150", borderRadius: 20, padding: "1px 10px" }}>{ativos.length}</span>
         </div>
         {porSetorRows.length === 0 && <div style={styles.emptySmall}>Nenhuma pendência no momento.</div>}
         {porSetorRows.map(({ setor, count }) => (
@@ -9587,9 +9587,9 @@ function PainelView({
         )}
       </div>
 
-      <div id="painel-antigos" style={{ ...styles.panelSection, marginTop: 14, background: "#fff", border: "1px solid #E3E6EE", borderLeft: "5px solid #0B2E86", borderRadius: 14, padding: "14px 14px 8px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)" }}>
+      <div id="painel-antigos" style={{ ...styles.panelSection, marginTop: 14, background: "#fff", border: "1px solid #E3E6EE", borderLeft: "5px solid #0A6B45", borderRadius: 14, padding: "14px 14px 8px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)" }}>
         <div style={styles.panelSectionHeader}>
-          <NavIcone cor="#0B2E86"><Timer size={15} color="#fff" /></NavIcone>
+          <NavIcone cor="#0A6B45"><Timer size={15} color="#fff" /></NavIcone>
           <span style={styles.timelineTitle}>Processos mais antigos em aberto</span>
         </div>
         {oldestRows.length === 0 && <div style={styles.emptySmall}>Nenhum processo aberto.</div>}
@@ -10201,7 +10201,7 @@ function AgendaOperacionalView({ processos, setores, onSelect }) {
           const hoje0 = new Date(); hoje0.setHours(0, 0, 0, 0);
           const passou = dataDia < hoje0;
           const ehHoje = dataDia.getTime() === hoje0.getTime();
-          const corDia = passou ? "#B3261E" : ehHoje ? "#C2410C" : "#1E49E2";
+          const corDia = passou ? "#B3261E" : ehHoje ? "#C2410C" : "#12A150";
           return (
             <div key={dia} style={{ display: "flex", gap: 10, alignItems: "stretch" }}>
               <div style={{ width: 54, flexShrink: 0, borderRadius: 14, background: corDia, color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "6px 0", boxShadow: "0 2px 6px rgba(20,30,70,0.2)" }}>
@@ -10922,7 +10922,7 @@ function SetoresHome({ setores, processos, onOpenSector, onAddSector, onManage }
                 {(venc > 0 || andam > 0) && (
                   <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 5 }}>
                     {venc > 0 && <span style={{ fontSize: 10.5, fontWeight: 700, color: "#fff", background: DANGER, borderRadius: 20, padding: "2px 8px" }}>{venc} vencido{venc > 1 ? "s" : ""}</span>}
-                    {andam > 0 && <span style={{ fontSize: 10.5, fontWeight: 700, color: "#1B2A6B", background: "#EEF2FF", borderRadius: 20, padding: "2px 8px" }}>{andam} em andamento</span>}
+                    {andam > 0 && <span style={{ fontSize: 10.5, fontWeight: 700, color: "#0B5D3F", background: "#EEF2FF", borderRadius: 20, padding: "2px 8px" }}>{andam} em andamento</span>}
                   </div>
                 )}
               </div>
@@ -11429,7 +11429,7 @@ function ProcessDetail({
               <Archive size={13} /> Este processo está arquivado. Desarquive-o para adicionar novos andamentos.
             </div>
           ) : (
-          <div className="no-print" ref={composerRef} style={{ background: "#fff", border: "1px solid #E3E6EE", borderLeft: `5px solid ${processTypeInfo(processo).cor === "#0B2E86" ? "#1E49E2" : processTypeInfo(processo).cor}`, borderRadius: 14, padding: "12px 14px 4px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }}>
+          <div className="no-print" ref={composerRef} style={{ background: "#fff", border: "1px solid #E3E6EE", borderLeft: `5px solid ${processTypeInfo(processo).cor === "#0A6B45" ? "#12A150" : processTypeInfo(processo).cor}`, borderRadius: 14, padding: "12px 14px 4px", boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }}>
             <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: 16, marginBottom: 10 }}>✍️ Novo andamento</div>
             {replyingEvent && (
               <div style={styles.replyingBar}>
@@ -11849,7 +11849,7 @@ function ProcessDetail({
                   ) : (
                     <span style={{ fontSize: 12.5, color: MUTED }}>O administrador ainda não conectou o Google Drive.</span>
                   )}
-                  {attaching && <span style={{ fontSize: 12.5, color: "#1E49E2", fontWeight: 600 }}>Enviando para o Drive…</span>}
+                  {attaching && <span style={{ fontSize: 12.5, color: "#12A150", fontWeight: 600 }}>Enviando para o Drive…</span>}
                 </div>
                 {attachError && <div style={styles.attachErrorHint}>{attachError}</div>}
 
@@ -11921,7 +11921,7 @@ function ProcessDetail({
               <span style={styles.composerSubmitHint}>
                 {newEventType === "aguarda_intermediaria" || newEventType === "aguarda_final" ? "" : "Ctrl+Enter registra direto"}
               </span>
-              <button style={{ ...styles.addEventBtn, background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", borderRadius: 20, padding: "10px 24px", fontWeight: 600, boxShadow: "0 3px 8px rgba(30,73,226,0.3)" }} onClick={onAddEvent}>
+              <button style={{ ...styles.addEventBtn, background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", borderRadius: 20, padding: "10px 24px", fontWeight: 600, boxShadow: "0 3px 8px rgba(18, 161, 80,0.3)" }} onClick={onAddEvent}>
                 Registrar
               </button>
             </div>
@@ -11941,7 +11941,7 @@ function ProcessDetail({
             bottom: 18,
             transform: "translateX(-50%)",
             zIndex: 60,
-            background: "#1B2A6B",
+            background: "#0B5D3F",
             color: "#fff",
             borderRadius: 40,
             padding: "10px 12px 10px 20px",
@@ -12487,7 +12487,7 @@ function ProcessDetail({
 
       <div style={styles.timelineSection}>
         <div style={styles.timelineHeader}>
-          <NavIcone cor="#0B2E86"><FileText size={15} color="#fff" /></NavIcone>
+          <NavIcone cor="#0A6B45"><FileText size={15} color="#fff" /></NavIcone>
           <span style={styles.timelineTitle}>Andamentos</span>
           <span style={styles.timelineCount}>{processo.events.length} registrados</span>
         </div>
@@ -12897,7 +12897,7 @@ function ProcessDetail({
               ? DANGER
               : processo.classification === "pessoal"
               ? SUCCESS_GREEN
-              : "#1E49E2";
+              : "#12A150";
             return (
               <div
                 key={ev.seq}
@@ -12913,7 +12913,7 @@ function ProcessDetail({
                   padding: "12px 0",
                   borderTop: "1px solid #EEF0F5",
                   marginLeft: depth * 26,
-                  ...(depth > 0 ? { ...styles.timelineItemReplyBg, padding: "10px 12px", background: "#F2F6FF", borderTop: "none", borderLeft: "3px solid #C9D6FF", borderRadius: 10, marginTop: 4 } : {}),
+                  ...(depth > 0 ? { ...styles.timelineItemReplyBg, padding: "10px 12px", background: "#F2F6FF", borderTop: "none", borderLeft: "3px solid #C8F0D8", borderRadius: 10, marginTop: 4 } : {}),
                   ...(highlightedSeq === ev.seq ? styles.timelineItemHighlighted : {}),
                 }}
               >
@@ -13560,8 +13560,8 @@ function ProcessDetail({
                                   ? "rgba(255, 105, 180, 0.16)"
                                   : ev.subTipoPessoal === "jean"
                                   ? "rgba(59, 130, 246, 0.16)"
-                                  : "linear-gradient(90deg, rgba(255,105,180,0.16) 0%, rgba(255,105,180,0.16) 50%, rgba(59,130,246,0.16) 50%, rgba(59,130,246,0.16) 100%)",
-                              borderLeft: `4px solid ${ev.subTipoPessoal === "elia" ? "#FF69B4" : ev.subTipoPessoal === "jean" ? "#3B82F6" : "#A855F7"}`,
+                                  : "linear-gradient(90deg, rgba(255,105,180,0.16) 0%, rgba(255,105,180,0.16) 50%, rgba(18,161,80,0.16) 50%, rgba(18,161,80,0.16) 100%)",
+                              borderLeft: `4px solid ${ev.subTipoPessoal === "elia" ? "#FF69B4" : ev.subTipoPessoal === "jean" ? "#22C55E" : "#A855F7"}`,
                               borderRadius: 6,
                               padding: "8px 10px",
                             }
@@ -14410,9 +14410,9 @@ function ChecklistSection({ checklistName, checklist, onAdd, onToggle, onSetDead
 
 function NewProcessModal({ form, setForm, setores, colaboradores, processTemplates, onCancel, onCreate, creating, nextNumber }) {
   const tipo = processTypeInfo({ classification: form.classification });
-  const corTipo = form.classification === "especial" ? DANGER : form.classification === "pessoal" ? SUCCESS_GREEN : "#1E49E2";
+  const corTipo = form.classification === "especial" ? DANGER : form.classification === "pessoal" ? SUCCESS_GREEN : "#12A150";
   const opcoesTipo = [
-    { id: "simples", nome: "Simples", desc: "Processo comum", cor: "#1E49E2" },
+    { id: "simples", nome: "Simples", desc: "Processo comum", cor: "#12A150" },
     { id: "especial", nome: "Especial", desc: "Número em vermelho", cor: DANGER },
     { id: "pessoal", nome: "Pessoal", desc: "Número em verde — não tramita entre setores", cor: SUCCESS_GREEN },
   ];

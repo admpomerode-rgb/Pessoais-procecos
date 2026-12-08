@@ -7,9 +7,9 @@
 
 // Constante de status usada como padrão quando um projeto não tem status configurados.
 export const DEFAULT_STATUSES = [
-  { id: "aberto", label: "Aberto", color: "#1E49E2" },
-  { id: "andamento", label: "Em andamento", color: "#0B2E86" },
-  { id: "concluido", label: "Concluído", color: "#0B0D14" },
+  { id: "aberto", label: "Aberto", color: "#12A150" },
+  { id: "andamento", label: "Em andamento", color: "#0A6B45" },
+  { id: "concluido", label: "Concluído", color: "#04241A" },
   { id: "cancelado", label: "Cancelado", color: "#B3261E" },
   { id: "nao_sera_realizado", label: "Não será realizado", color: "#F472B6", fixed: true },
   { id: "orcamento_fazer", label: "Orçamentos Para Fazer", color: "#C2410C", fixed: true },
@@ -50,16 +50,16 @@ export function contrastTextColor(bgHex) {
   const g = parseInt(hex.substring(2, 4), 16);
   const b = parseInt(hex.substring(4, 6), 16);
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.6 ? "#12141A" : "#fff";
+  return luminance > 0.6 ? "#06281D" : "#fff";
 }
 
-export const INK = "#0B0D14";
+export const INK = "#04241A";
 export const PAPER = "#FFFFFF";
 export const SURFACE = "#FFFFFF";
 export const TINT = "#EEF3FD";
 export const BORDER = "#E1E4EB";
-export const ACCENT = "#1E49E2";
-export const ACCENT2 = "#0B2E86";
+export const ACCENT = "#12A150";
+export const ACCENT2 = "#0A6B45";
 export const MUTED = "#5B6472";
 export const GRAY = "#6B7280";
 export const DANGER = "#B3261E";
@@ -231,7 +231,7 @@ export const styles = {
     fontWeight: 700,
     color: ACCENT,
     background: "#fff",
-    boxShadow: "0 1px 4px rgba(30,73,226,0.18)",
+    boxShadow: "0 1px 4px rgba(18, 161, 80,0.18)",
     border: "none",
     padding: "6px 8px",
     cursor: "pointer",
@@ -437,7 +437,7 @@ export const styles = {
     boxShadow: "0 2px 8px rgba(11,13,20,0.06)",
   },
   backBtnInBox: { display: "flex", alignItems: "center", gap: 4, fontSize: 14, fontWeight: 600, color: INK, background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "'Inter', sans-serif" },
-  detailHeader: { marginBottom: 20, padding: "22px 24px 20px", borderRadius: 14, background: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", color: "#fff", boxShadow: "0 4px 14px rgba(30,73,226,0.25)" },
+  detailHeader: { marginBottom: 20, padding: "22px 24px 20px", borderRadius: 14, background: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", color: "#fff", boxShadow: "0 4px 14px rgba(18, 161, 80,0.25)" },
   detailHeaderTop: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 10 },
   detailHeaderActions: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" },
   detailHeaderLeftGroup: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" },
@@ -562,7 +562,7 @@ export const styles = {
     overflowY: "auto",
   },
   richEditorBoxComposer: {
-    border: `1.5px solid #C9D6FF`,
+    border: `1.5px solid #C8F0D8`,
     borderRadius: 12,
     padding: "10px 12px",
     fontSize: 14,
@@ -869,7 +869,7 @@ export const styles = {
   },
   decisionBoxIntermediaria: { border: `1.5px solid ${ACCENT2}`, borderRadius: 12, padding: 0, background: "#fff", overflow: "hidden" },
   decisionBoxFinal: { border: "1.5px solid #C9993A", borderRadius: 14, padding: 0, background: "linear-gradient(135deg, #1B2236, #07090F)", overflow: "hidden", boxShadow: "0 4px 14px rgba(0,0,0,0.25)" },
-  decisionHeaderIntermediaria: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Fraunces', serif", fontSize: 15.5, fontWeight: 600, color: ACCENT2, padding: "10px 16px", background: "#F0F4FF", borderBottom: "1px solid #C9D6FF" },
+  decisionHeaderIntermediaria: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Fraunces', serif", fontSize: 15.5, fontWeight: 600, color: ACCENT2, padding: "10px 16px", background: "#F0F4FF", borderBottom: "1px solid #C8F0D8" },
   decisionHeaderFinal: { display: "flex", alignItems: "center", gap: 10, fontFamily: "'Fraunces', serif", fontSize: 15.5, fontWeight: 600, color: "#F3D58A", padding: "10px 16px", borderBottom: "1px solid rgba(201,153,58,0.55)" },
   decisionTextIntermediaria: { fontFamily: "'Tinos', 'Times New Roman', Times, serif", fontSize: 15.5, lineHeight: 1.6, color: INK },
   decisionTextFinal: { fontFamily: "'Tinos', 'Times New Roman', Times, serif", fontSize: 16.5, fontWeight: 700, lineHeight: 1.65, color: "#fff" },
@@ -1013,8 +1013,8 @@ export const styles = {
   deadlineTagWarning: { display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, color: WARNING_ORANGE, fontWeight: 600 },
   deadlineTagOk: { display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, color: SUCCESS_GREEN, fontWeight: 600 },
   deadlineComposerRow: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap", background: "#F6F8FF", border: "1px solid #E3E6EE", borderRadius: 12, padding: "8px 12px" },
-  deadlineComposerLabel: { display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "#1B2A6B" },
-  deadlineInput: { border: `1.5px solid #C9D6FF`, borderRadius: 10, padding: "6px 8px", fontSize: 14, outline: "none", fontFamily: "'Inter', sans-serif", background: SURFACE, color: INK },
+  deadlineComposerLabel: { display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "#0B5D3F" },
+  deadlineInput: { border: `1.5px solid #C8F0D8`, borderRadius: 10, padding: "6px 8px", fontSize: 14, outline: "none", fontFamily: "'Inter', sans-serif", background: SURFACE, color: INK },
   attachmentsRow: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 },
   attachmentThumb: { width: 64, height: 64, objectFit: "cover", borderRadius: 6, border: `1px solid ${BORDER}` },
   attachmentFileChip: { display: "flex", alignItems: "center", gap: 5, fontSize: 13, padding: "5px 9px", borderRadius: 6, border: `1px solid ${BORDER}`, background: TINT, color: INK, textDecoration: "none" },
@@ -1028,7 +1028,7 @@ export const styles = {
     fontWeight: 600,
     color: ACCENT2,
     background: "#fff",
-    border: "1.5px solid #C9D6FF",
+    border: "1.5px solid #C8F0D8",
     borderRadius: 20,
     cursor: "pointer",
     fontFamily: "'Inter', sans-serif",
@@ -1064,7 +1064,7 @@ export const styles = {
   pendingAttachmentName: { maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   pendingAttachmentRemove: { border: "none", background: "none", cursor: "pointer", color: MUTED, padding: 0 },
   composerRow: { display: "flex", gap: 8, flexWrap: "wrap" },
-  composerStatusSelect: { border: `1.5px solid #C9D6FF`, borderRadius: 10, padding: "8px 8px", fontSize: 14, outline: "none", fontFamily: "'Inter', sans-serif", background: SURFACE, color: INK, flexShrink: 0 },
+  composerStatusSelect: { border: `1.5px solid #C8F0D8`, borderRadius: 10, padding: "8px 8px", fontSize: 14, outline: "none", fontFamily: "'Inter', sans-serif", background: SURFACE, color: INK, flexShrink: 0 },
   formatToolbar: { display: "flex", gap: 4, marginBottom: 6, flexWrap: "wrap" },
   formatBtn: {
     display: "flex",
@@ -1445,7 +1445,7 @@ export const styles = {
     fontSize: 12,
     padding: "2px 7px",
     borderRadius: 20,
-    background: p === "alta" ? "rgba(179,38,30,0.1)" : p === "media" ? "rgba(30,73,226,0.1)" : "rgba(11,13,20,0.06)",
+    background: p === "alta" ? "rgba(179,38,30,0.1)" : p === "media" ? "rgba(18, 161, 80,0.1)" : "rgba(11,13,20,0.06)",
     color: p === "alta" ? DANGER : p === "media" ? ACCENT : MUTED,
   }),
 };
@@ -1477,7 +1477,7 @@ export function processTypeInfo(p) {
   if (p && p.classification === "pessoal") {
     return { label: "PESSOAL", cor: SUCCESS_GREEN, gradiente: "linear-gradient(120deg, #04140C, #0B4A2B 60%, #1D7A46)", sombra: "rgba(29,122,70,0.35)", selo: "#1D7A46" };
   }
-  return { label: "SIMPLES", cor: "#0B2E86", gradiente: "linear-gradient(120deg, #0B0D14, #1B2A6B 60%, #1E49E2)", sombra: "rgba(30,73,226,0.25)", selo: "rgba(255,255,255,0.14)" };
+  return { label: "SIMPLES", cor: "#0A6B45", gradiente: "linear-gradient(120deg, #04241A, #0B5D3F 60%, #12A150)", sombra: "rgba(18, 161, 80,0.25)", selo: "rgba(255,255,255,0.14)" };
 }
 
 // Rótulo de exibição do número do processo (ex.: "PROC - 001/26", ou

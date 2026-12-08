@@ -47,7 +47,7 @@ export function AguardandoView({ processos, setores, onSelect }) {
       )}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 10, padding: "0 2px" }}>
         {ordenados.map((p) => {
-          const corTipo = p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#1E49E2";
+          const corTipo = p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#12A150";
           return (
             <div
               key={p.id}
@@ -875,7 +875,7 @@ export function AtividadeView({ processos, onSelect }) {
         <PeriodoFilterRow periodo={periodo} setPeriodo={setPeriodo} dataEspecifica={dataEspecifica} setDataEspecifica={setDataEspecifica} />
         {visible.length === 0 && <div style={styles.emptySmall}>Nenhuma atividade registrada nesse período.</div>}
         {visible.map(({ p, e }, i) => (
-          <button key={p.id + "-" + e.seq + "-" + i} style={{ ...styles.activityCard, fontSize: 14.5, borderLeft: `5px solid ${p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#1E49E2"}`, borderRadius: 14, boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }} onClick={() => onSelect(p.id)}>
+          <button key={p.id + "-" + e.seq + "-" + i} style={{ ...styles.activityCard, fontSize: 14.5, borderLeft: `5px solid ${p.classification === "especial" ? DANGER : p.classification === "pessoal" ? SUCCESS_GREEN : "#12A150"}`, borderRadius: 14, boxShadow: "0 1px 4px rgba(20,30,70,0.06)", boxSizing: "border-box", maxWidth: "100%" }} onClick={() => onSelect(p.id)}>
             <div style={styles.activityCardTop}>
               <span style={{ ...styles.taskRowNumber, fontSize: 16.5, color: processNumberColor(p) }}>{processNumberLabel(p)}</span>
               <span style={{ ...styles.activityCardProcTitle, fontSize: 15, fontFamily: "'Fraunces', serif", fontWeight: 600 }}>{p.title}</span>
@@ -883,7 +883,7 @@ export function AtividadeView({ processos, onSelect }) {
             </div>
             <div style={{ ...styles.activityCardBody, fontSize: 14.5 }}>{htmlToPlainText(e.description) || "(sem descrição)"}</div>
             <div style={{ ...styles.activityCardFooter, fontSize: 13 }}>
-              <span style={{ background: "#EEF2FF", color: "#1B2A6B", fontWeight: 600, borderRadius: 20, padding: "2px 10px" }}>{e.authorName ? `👤 ${e.authorName}` : "🤖 Sistema (automático)"}</span>
+              <span style={{ background: "#EEF2FF", color: "#0B5D3F", fontWeight: 600, borderRadius: 20, padding: "2px 10px" }}>{e.authorName ? `👤 ${e.authorName}` : "🤖 Sistema (automático)"}</span>
             </div>
           </button>
         ))}

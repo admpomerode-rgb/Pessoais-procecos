@@ -559,7 +559,7 @@ export const LIMITE_DOC = 1048576;
 // ---------------------------------------------------------------------------------------------
 const esc = (s) => txt(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export { esc };
-export const PALETA = ["#1E49E2", "#C2410C", "#1D7A46", "#7C3AED", "#0E7490", "#B3261E", "#CA8A04", "#6B7280"];
+export const PALETA = ["#12A150", "#C2410C", "#1D7A46", "#7C3AED", "#0E7490", "#B3261E", "#CA8A04", "#6B7280"];
 
 function escalaY(max) {
   if (!(max > 0)) return { max: 4, passo: 1 };
@@ -584,7 +584,7 @@ function legenda(series, largura, tinta) {
   return { svg: out, altura: y + 6 };
 }
 
-export function svgBarras({ labels, series, empilhado = false, largura = 640, altura = 220, tinta = "#0B0D14", suave = "#5B6472", grade = "#E1E4EB", vazio = "Sem registros ainda." }) {
+export function svgBarras({ labels, series, empilhado = false, largura = 640, altura = 220, tinta = "#04241A", suave = "#5B6472", grade = "#E1E4EB", vazio = "Sem registros ainda." }) {
   const total = series.reduce((s, x) => s + x.valores.reduce((a, b) => a + b, 0), 0);
   if (!total) return `<svg viewBox="0 0 ${largura} 90" width="100%" role="img"><text x="${largura / 2}" y="48" text-anchor="middle" font-size="13" fill="${suave}">${esc(vazio)}</text></svg>`;
   const leg = series.length > 1 ? legenda(series, largura, tinta) : { svg: "", altura: 0 };
@@ -621,7 +621,7 @@ export function svgBarras({ labels, series, empilhado = false, largura = 640, al
   return `<svg viewBox="0 0 ${largura} ${altura}" width="100%" role="img">${leg.svg}${g}</svg>`;
 }
 
-export function svgBarrasH({ itens, largura = 640, tinta = "#0B0D14", suave = "#5B6472", fundo = "#EEF3FD", vazio = "Sem registros ainda." }) {
+export function svgBarrasH({ itens, largura = 640, tinta = "#04241A", suave = "#5B6472", fundo = "#EEF3FD", vazio = "Sem registros ainda." }) {
   const lista = itens.filter((i) => i.valor > 0);
   if (!lista.length) return `<svg viewBox="0 0 ${largura} 90" width="100%" role="img"><text x="${largura / 2}" y="48" text-anchor="middle" font-size="13" fill="${suave}">${esc(vazio)}</text></svg>`;
   const maxV = Math.max(...lista.map((i) => i.valor));
@@ -637,7 +637,7 @@ export function svgBarrasH({ itens, largura = 640, tinta = "#0B0D14", suave = "#
   return `<svg viewBox="0 0 ${largura} ${altura}" width="100%" role="img">${g}</svg>`;
 }
 
-export function svgRosca({ fatias, largura = 300, altura = 180, tinta = "#0B0D14", suave = "#5B6472", vazio = "Sem concorrentes ainda." }) {
+export function svgRosca({ fatias, largura = 300, altura = 180, tinta = "#04241A", suave = "#5B6472", vazio = "Sem concorrentes ainda." }) {
   const total = fatias.reduce((s, f) => s + f.valor, 0);
   if (!total) return `<svg viewBox="0 0 ${largura} 90" width="100%" role="img"><text x="${largura / 2}" y="48" text-anchor="middle" font-size="13" fill="${suave}">${esc(vazio)}</text></svg>`;
   const cx = 90, cy = altura / 2, r = 68, r2 = 42;
@@ -662,7 +662,7 @@ export function svgRosca({ fatias, largura = 300, altura = 180, tinta = "#0B0D14
 }
 
 // Linhas no tempo: o eixo horizontal é proporcional às datas.
-export function svgLinhasTempo({ series, largura = 640, altura = 240, rotuloY = "R$/kg", tinta = "#0B0D14", suave = "#5B6472", grade = "#E1E4EB", vazio = "Sem preços comparáveis ainda." }) {
+export function svgLinhasTempo({ series, largura = 640, altura = 240, rotuloY = "R$/kg", tinta = "#04241A", suave = "#5B6472", grade = "#E1E4EB", vazio = "Sem preços comparáveis ainda." }) {
   const todas = series.flatMap((s) => s.pontos);
   if (!todas.length) return `<svg viewBox="0 0 ${largura} 90" width="100%" role="img"><text x="${largura / 2}" y="48" text-anchor="middle" font-size="13" fill="${suave}">${esc(vazio)}</text></svg>`;
   const ser = series.map((s, i) => ({ ...s, cor: s.cor || PALETA[i % PALETA.length] }));
@@ -835,19 +835,19 @@ function paginaRelatorio(titulo, periodo, hoje, corpo) {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>
 @page{size:A4 portrait;margin:14mm 12mm}
 *{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:11px;line-height:1.4;margin:0}
-.cab{border-bottom:3px solid #1E49E2;padding-bottom:8px;margin-bottom:14px}
-.cab .emp{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#1E49E2;font-weight:700}
+.cab{border-bottom:3px solid #12A150;padding-bottom:8px;margin-bottom:14px}
+.cab .emp{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#12A150;font-weight:700}
 .cab h1{font-size:20px;margin:3px 0 2px}.cab .sub{color:#4B5563;font-size:11px}
 h2{font-size:14px;margin:18px 0 6px;border-bottom:1px solid #D1D5DB;padding-bottom:3px}h3{font-size:12.5px;margin:14px 0 4px}h4{font-size:11.5px;margin:10px 0 3px}
 table{width:100%;border-collapse:collapse;margin:6px 0 10px;table-layout:auto}
-th{background:#1E49E2;color:#fff;text-align:left;font-size:10px;padding:5px 6px}
+th{background:#12A150;color:#fff;text-align:left;font-size:10px;padding:5px 6px}
 td{border-bottom:1px solid #E5E7EB;padding:4px 6px;vertical-align:top;word-break:break-word}
 tr:nth-child(even) td{background:#F8FAFF}tr{page-break-inside:avoid}
 small{color:#4B5563}.vazio,.obs{color:#4B5563;font-style:italic}
 .ficha{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 14px;background:#F3F4F6;padding:8px 10px;border-radius:6px}
-a{color:#1E49E2;text-decoration:none}svg{max-width:100%}
+a{color:#12A150;text-decoration:none}svg{max-width:100%}
 .rod{margin-top:18px;border-top:1px solid #D1D5DB;padding-top:6px;color:#6B7280;font-size:9.5px}
-@media screen{body{max-width:800px;margin:16px auto;padding:0 14px}.imp{position:fixed;right:14px;top:14px;background:#1E49E2;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}}
+@media screen{body{max-width:800px;margin:16px auto;padding:0 14px}.imp{position:fixed;right:14px;top:14px;background:#12A150;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}}
 @media print{.imp{display:none}}
 </style></head><body>
 <button class="imp" onclick="window.print()">Salvar em PDF / Imprimir</button>

@@ -77,7 +77,7 @@ const PilulaImp = ({ i }) => <Pilula texto={IMPORTANCIAS[i]} cor={COR_IMP[i]} fu
 
 function Kpi({ r, v, sub, cor, onClick, alerta }) {
   return (
-    <div onClick={onClick} style={{ ...cartao, padding: "10px 12px", cursor: onClick ? "pointer" : "default", borderColor: alerta ? DANGER : BORDER, borderTop: `4px solid ${alerta ? DANGER : (cor || "#1E49E2")}`, minWidth: 0 }}>
+    <div onClick={onClick} style={{ ...cartao, padding: "10px 12px", cursor: onClick ? "pointer" : "default", borderColor: alerta ? DANGER : BORDER, borderTop: `4px solid ${alerta ? DANGER : (cor || "#12A150")}`, minWidth: 0 }}>
       <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.25, minHeight: 28 }}>{r}</div>
       <div style={{ fontFamily: "'Fraunces', serif", fontSize: 28, fontWeight: 600, color: cor || INK, lineHeight: 1.15 }}>{v}</div>
       {sub && <div style={{ fontSize: 11.5, color: MUTED, marginTop: 2 }}>{sub}</div>}
@@ -133,7 +133,7 @@ const td = { fontSize: 13.5, padding: "8px 10px", borderBottom: `1px solid ${BOR
 const Aba = ({ abas, ativa, set }) => (
   <div style={{ display: "flex", flexWrap: "wrap", gap: 6, background: "#EEF2FF", borderRadius: 14, padding: 5, marginBottom: 14, maxWidth: "100%", boxSizing: "border-box" }}>
     {abas.map(([id, nome]) => (
-      <button key={id} onClick={() => set(id)} style={{ border: "none", cursor: "pointer", padding: "8px 12px", fontSize: 13.5, whiteSpace: "nowrap", fontFamily: "'Inter', sans-serif", borderRadius: 10, background: ativa === id ? "#fff" : "transparent", boxShadow: ativa === id ? "0 1px 4px rgba(20,30,70,0.15)" : "none", color: ativa === id ? "#1B2A6B" : MUTED, fontWeight: ativa === id ? 700 : 500 }}>{nome}</button>
+      <button key={id} onClick={() => set(id)} style={{ border: "none", cursor: "pointer", padding: "8px 12px", fontSize: 13.5, whiteSpace: "nowrap", fontFamily: "'Inter', sans-serif", borderRadius: 10, background: ativa === id ? "#fff" : "transparent", boxShadow: ativa === id ? "0 1px 4px rgba(20,30,70,0.15)" : "none", color: ativa === id ? "#0B5D3F" : MUTED, fontWeight: ativa === id ? 700 : 500 }}>{nome}</button>
     ))}
   </div>
 );
