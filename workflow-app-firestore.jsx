@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import { useFirestoreData, allocateProcessNumber, definirContadorDeProcessos, createOrcamentoRequest, useOrcamentosLivroCaixa, useOSPendentesVKIndustrial, responderOSComProcesso, enviarViagemAoCaixa, useViagensCaixa, moverEtapaDoProcesso, usePedidosCaixa, usePedidosAcaoEstrategica, responderPedidoAcao, setUsuarioDoc, registrarEventoAutomaticoNoProcesso } from "./firestore-data-layer";
 import { auth, firebaseConfig } from "./firebase-config";
+import { NOME_OUTRO, ehDoMeuSistema, conferirSenha, estaLiberado, guardarLiberado } from "./acesso-cruzado";
 import { instalarModelosPadrao, montarProcessoDePedidoVK, rotuloPedidoVK, MODELOS_PADRAO, etapaDaOS, escolherSetorId, ORIGENS_PEDIDO_VK } from "./modelos-processo";
 import { nivelDe as ciNivelDe, normalizarInteligencia as ciNormalizar } from "./inteligencia-core";
 import ConcorrentesView from "./concorrentes.jsx";
@@ -7936,7 +7937,7 @@ className="sb-item" data-sb="manual"
 
       {showQuickSearch && (
         <QuickSearchModal
-          processos={processos}
+          processos={processos.filter(ehDoMeuSistema)}
           query={quickSearchQuery}
           onQueryChange={setQuickSearchQuery}
           onSelect={(id, seq) => {
@@ -13756,7 +13757,7 @@ function ProcessDetail({
                           )}
                         </button>
                       )}
-                      {(isEvento || isDecision) && !ev.auto && ev.status !== "realizado" && ev.status !== "nao_sera_realizado" && (
+                      {false && (isEvento || isDecision) && !ev.auto && ev.status !== "realizado" && ev.status !== "nao_sera_realizado" && (
                         <button
                           className="no-print"
                           style={{
@@ -13768,7 +13769,7 @@ function ProcessDetail({
                           {execSelecionados.includes(ev.seq) ? "☑ Marcado para executar" : execNaLista.includes(ev.seq) ? "▶️ Na aba a executar" : "☐ Marcar para executar"}
                         </button>
                       )}
-                      {(isEvento || isDecision) && !ev.auto && !ev.reuniaoConclusao && (
+                      {false && (isEvento || isDecision) && !ev.auto && !ev.reuniaoConclusao && (
                         <button
                           className="no-print"
                           style={{
@@ -14005,7 +14006,22 @@ function RemessaProcessoModal({ remessaPrompt, textoOriginal, processos, onClose
   const [escolhido, setEscolhido] = useState(null);
   const [complemento, setComplemento] = useState("");
   const q = busca.trim().toLowerCase();
+  const [liberado, setLiberado] = useState(estaLiberado());
+  const [painelSenha, setPainelSenha] = useState(false);
+  const [senha, setSenha] = useState("");
+  const [erroSenha, setErroSenha] = useState("");
+  const [verificando, setVerificando] = useState(false);
+  async function enviarSenha() {
+    if (verificando || !senha) return;
+    setErroSenha(""); setVerificando(true);
+    const r = await conferirSenha(senha);
+    setVerificando(false);
+    if (r === "ok") { guardarLiberado(true); setLiberado(true); setPainelSenha(false); setSenha(""); }
+    else if (r === "errada") setErroSenha("Senha errada.");
+    else setErroSenha("Não consegui conferir agora. Veja a internet e tente de novo em instantes.");
+  }
   const opcoes = processos
+    .filter((p) => liberado || ehDoMeuSistema(p))
     .filter((p) => p.id !== remessaPrompt.processId && !p.archived)
     .filter((p) => !q || p.title.toLowerCase().includes(q) || p.number.toLowerCase().includes(q))
     .slice(0, 40);
@@ -14051,10 +14067,28 @@ function RemessaProcessoModal({ remessaPrompt, textoOriginal, processos, onClose
                   >
                     <span style={{ color: processNumberColor(p), fontWeight: 700, marginRight: 6 }}>{processNumberLabel(p)}</span>
                     {p.title}
+                    {!ehDoMeuSistema(p) && <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 800, background: "#F3D58A", color: "#5a4000", borderRadius: 10, padding: "1px 8px", whiteSpace: "nowrap" }}>{NOME_OUTRO}</span>}
                   </button>
                 ))}
               </div>
             )}
+            <div style={{ marginTop: 12, borderTop: `1px solid ${BORDER}`, paddingTop: 10, fontSize: 13 }}>
+              {liberado ? (
+                <div>
+                  🔓 Mostrando também os processos do {NOME_OUTRO}.{" "}
+                  <button style={{ ...styles.secondaryBtn, padding: "2px 10px" }} onClick={() => { guardarLiberado(false); setLiberado(false); }}>Bloquear de novo</button>
+                </div>
+              ) : !painelSenha ? (
+                <button style={{ ...styles.secondaryBtn, padding: "6px 12px" }} onClick={() => { setPainelSenha(true); setErroSenha(""); }}>🔒 Ver também os do {NOME_OUTRO} (precisa de senha)</button>
+              ) : (
+                <div>
+                  <div style={{ marginBottom: 6, fontWeight: 700 }}>Digite a mesma senha que você usa para entrar no sistema:</div>
+                  <input type="password" autoComplete="current-password" autoFocus style={{ ...styles.input, marginBottom: 6 }} placeholder="Sua senha" value={senha} onChange={(e) => setSenha(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") enviarSenha(); }} />
+                  <button style={{ ...styles.secondaryBtn, padding: "6px 14px", fontWeight: 700 }} onClick={enviarSenha} disabled={verificando}>{verificando ? "Conferindo…" : "Liberar"}</button>
+                  {erroSenha && <div style={{ marginTop: 8, background: "#ff6347", color: "#ffeb3b", borderRadius: 8, padding: "10px 12px", fontWeight: 800 }}>{erroSenha}</div>}
+                </div>
+              )}
+            </div>
           </>
         ) : (
           <>
