@@ -3277,11 +3277,15 @@ export default function WorkflowApp() {
 
   if (authUser === undefined || loading || !data) {
     return (
-      <div style={styles.loadingScreen}>
+      <div style={{ ...styles.loadingScreen, flexDirection: "column", padding: 20 }}>
         <div style={styles.loadingStamp}>Carregando processos…</div>
         {saveError && authUser && (
-          <div style={{ marginTop: 24, maxWidth: 520, padding: "16px 20px", background: "#ff6347", color: "#ffeb3b", borderRadius: 10, fontSize: 16, fontWeight: 700, textAlign: "center", lineHeight: 1.4 }}>
+          <div style={{ marginTop: 24, width: "100%", maxWidth: 520, boxSizing: "border-box", padding: "16px 20px", background: "#ff6347", color: "#ffeb3b", borderRadius: 10, fontSize: 16, fontWeight: 700, textAlign: "center", lineHeight: 1.4 }}>
             Não consegui carregar os dados: {saveError.message || "erro desconhecido"}
+            <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 14 }}>
+              <button onClick={() => window.location.reload()} style={{ background: "#ffeb3b", color: "#7a1f0e", border: "none", borderRadius: 8, padding: "10px 16px", fontSize: 15, fontWeight: 800, cursor: "pointer" }}>Tentar de novo</button>
+              <button onClick={() => { try { signOut(auth); } catch (e) {} setTimeout(() => window.location.reload(), 400); }} style={{ background: "#fff", color: "#7a1f0e", border: "none", borderRadius: 8, padding: "10px 16px", fontSize: 15, fontWeight: 800, cursor: "pointer" }}>Sair e entrar de novo</button>
+            </div>
           </div>
         )}
       </div>
